@@ -85,7 +85,7 @@
 
 ## Shared templates
 
-- `process/` is the `immregistries/content-publishing-templates` Git submodule.
+- `process/` is the `immregistries/topic-reference-kit` Git submodule.
 - Do not edit or copy files under `process/`. Adopt template changes by moving
   the submodule pointer, rebuilding, reviewing output, and committing later.
 - Presentations are created only when the author identifies a need. Plan each

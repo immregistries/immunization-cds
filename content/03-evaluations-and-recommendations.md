@@ -12,7 +12,7 @@ suggests two tiers:
 | Tier | Elements | Approach |
 |---|---|---|
 | Standardized | Target disease, forecast status, dose validity | A shared code set, ideally published at hl7.org, so any requesting system can act on the value without knowing the engine |
-| Published by the authority or engine | Forecast reason, series, season, recommendation category, dose number | Codes defined by the Schedule Authority or engine and published so they can be looked up. FHIR allows a standard code and a local code side by side in one element |
+| Published by the Guidance Source or engine | Forecast reason, series, season, recommendation category, dose number | Codes defined by the Guidance Source or engine and published so they can be looked up. FHIR allows a standard code and a local code side by side in one element |
 
 <!-- CONFIRM: The tier assignment of each element is a working proposal from the 17 September 2026 meeting. -->
 
@@ -67,21 +67,21 @@ Points from discussion so far:
 
 ## Recommendation category {#recommendation-category}
 
-Schedule Authorities increasingly classify recommendations: routine,
+Guidance Sources increasingly classify recommendations: routine,
 risk-based, shared clinical decision-making, catch-up, mandatory by law, or
 recommended but not mandatory. Without a way to send this classification,
 systems may drop or downgrade recommendations that are valid but look
 "optional".
 
-- The category is assigned by the Schedule Authority and passed on by the
+- The category is assigned by the Guidance Source and passed on by the
   engine unchanged. The interface does not interpret it or attach workflow to
   it.
 - It is optional. Without it, the timing, validity, and status of a
   recommendation mean the same.
 - It is distinct from forecast status (when), forecast reason (why for this
-  patient), and the authority (who).
-- Each authority defines its own categories. There is no international value
-  set, and categories may not map across authorities.
+  patient), and the Guidance Source (who).
+- Each Guidance Source defines its own categories. There is no international
+  value set, and categories may not map across Guidance Sources.
 
 A LOINC observation for *Immunization Recommendation Category* has been
 proposed for HL7 v2 messaging. How to represent it in FHIR is open

@@ -26,8 +26,14 @@ request immunization decision support and the engines that provide it.
 <!-- CONFIRM: Items marked "(not covered by any current topic)" were added
 to meet the new Scope rule; confirm that no InteropHub topic covers each. -->
 
+<!-- changed v0.4.0 feedback: Added: what a Knowledge Base contains, how it differs from published guidance, and whether a Guidance Source is authoritative are out of scope. -->
+
 - Clinical decision logic, vaccination schedules, forecasting methods, and how
   an engine computes its results (not covered by any current topic).
+- What a Knowledge Base contains, how it is structured, and how it differs
+  from published guidance; and whether a Guidance Source is authoritative
+  (not covered by any current topic; see
+  [What a Knowledge Base is](02-knowledge-bases-and-capabilities.md#knowledge-base-concept)).
 - How Contextual Conditions are collected, inferred, maintained, or governed,
   and how an engine uses them. What a Contextual Condition *is* belongs to
   [topic 7](https://informatics.immregistries.org/hub/es/topic/7).

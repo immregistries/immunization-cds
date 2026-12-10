@@ -22,7 +22,7 @@ state.
 | Forecast interaction | `OperationDefinition` | ImmDS 1.0.0 used `$immds-forecast`; the September draft uses `$immds-halo-forecast` ([OQ-3](90-working-decisions.md#oq-3)) |
 | Patient | `Patient` | Date of birth is the minimum |
 | Immunization history | `Immunization` | |
-| Contextual Condition | `Observation` | Code from the Schedule Authority's code system, value in `value[x]`. A meaningful date is a separate condition, not `effective[x]` ([WD-12](90-working-decisions.md#wd-12)) |
+| Contextual Condition | `Observation` | Code from the Guidance Source's code system, value in `value[x]`. A meaningful date is a separate condition, not `effective[x]` ([WD-12](90-working-decisions.md#wd-12)) |
 | Supported or suggested condition | `ObservationDefinition` | |
 | Optional question set | `Questionnaire` | Answers map directly to conditions |
 | Dose evaluation | `ImmunizationEvaluation` | |
@@ -75,7 +75,7 @@ twice ([OQ-16](90-working-decisions.md#oq-16)).
 ## Testing and validation {#testing}
 
 Testing is the second use case in [Use cases](00-background.md#use-cases).
-Labeling a result with its authority shows where the guidance came from, but
+Labeling a result with its Guidance Source shows where the guidance came from, but
 not whether the engine applied it correctly. Only systematic, repeated testing
 shows that.
 
@@ -140,7 +140,7 @@ These scenarios test the design. They are not clinical guidance.
 | Unsupported condition: international travel asserted | The condition is reported as unsupported, and the effect on completeness is visible |
 | Broad condition leads to suggestions | Additional context suggested, such as destination and departure date |
 | Knowledge Base selected by identifier and version | The Knowledge Base actually used, or a clear error |
-| Two authorities for one patient: influenza from one, tuberculosis from another | Each recommendation names its authority within one Knowledge Base |
+| Two Guidance Sources for one patient: influenza from one, tuberculosis from another | Each recommendation names its Guidance Source within one Knowledge Base |
 | Combination vaccine: measles, mumps, and rubella | One recommendation with three target diseases |
 | Target disease not handled, such as rabies | Reported as not handled, not as a patient status |
 | Contraindication | Status and the specific reason |

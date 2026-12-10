@@ -22,6 +22,16 @@ Current review records:
   where the version 0.1 text came from and the choices made in drafting it.
 - [2026-11-10-v0.2-rebaseline.md](2026-11-10-v0.2-rebaseline.md):
   what version 0.2.0 changed, and what it left for later.
+- [2026-11-18-v0.4-revision-proposal.md](2026-11-18-v0.4-revision-proposal.md):
+  proposed edits for version 0.4.0 from an email review and the open web
+  guide threads on OQ-1 and OQ-5, with questions for the Author.
+  Outcome in version 0.4.0: only items 5 and 6 (OQ-5 and OQ-1) were taken
+  up, differently from the proposal. "Schedule Authority" became "Guidance
+  Source" (WD-20); what a Knowledge Base is, default selection, and
+  Knowledge Base requirements became text and WD-21 to WD-23, resolving
+  OQ-22; OQ-5 was narrowed and OQ-26 added; proposed OQ-26 to OQ-29 were not
+  used. Terms, Request, and Response rows gained IDs for comments. The other
+  items remain open for a later version.
 
 When a review input is resolved, note the outcome: accepted into `content/`,
 recorded as a working decision, kept as an open question, or declined with a

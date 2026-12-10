@@ -16,7 +16,7 @@ The authoritative source is in content/. Regenerate this reading copy with:
 
 # Executive Summary
 
-> **Version 0.3.0: working preview for community reaction.**
+> **Version 0.4.0: working preview for community reaction.**
 >
 > This is a working draft, not a standard, approved specification, ballot
 > artifact, or clinical guidance. It gathers in one place what the Immunization
@@ -55,7 +55,21 @@ supplies and the engine may use.
 
 # What changed in v0.4.0
 
+- [Out of scope](#out-of-scope): Added: what a Knowledge Base contains, how it differs from published guidance, and whether a Guidance Source is authoritative are out of scope. *(feedback wanted)*
+- [Terms](#terms): Terms now have IDs, so each can be commented on. Schedule Authority renamed Guidance Source; Knowledge Base now defined as the rule set as it sits in the engine. *(feedback wanted)*
+- [Request](#request): Inputs now have IDs for comments. The Knowledge Base row now gives the defaults: the engine's default Knowledge Base, and that Knowledge Base's default version, usually the latest. *(feedback wanted)*
+- [Response](#response): Outputs now have IDs for comments. The response names the Knowledge Base version applied, as well as the Knowledge Base. *(feedback wanted)*
+- [Knowledge Bases](#knowledge-bases): "Schedule Authority" renamed "Guidance Source", after comments on OQ-1. The interface records where guidance comes from and does not judge whether a source is authoritative. *(feedback wanted)*
+- [Knowledge Bases](#knowledge-bases): Now says the FHIR element name, authority, could also change. *(feedback wanted)*
+- [What a Knowledge Base is](#what-a-knowledge-base-is): New section, after comments on OQ-5 and OQ-22: a Knowledge Base is the rule set as it sits in the engine, and this interface does not define its contents. *(feedback wanted)*
+- [Selecting a Knowledge Base](#selecting-a-knowledge-base): New section, after comments on OQ-5: a Knowledge Base and its version are optional in a request, with defaults, and neither side has to support every Knowledge Base. *(feedback wanted)*
+- [Knowledge Base requirements](#knowledge-base-requirements): New section, from community comments on OQ-5: a way for a Knowledge Base to state requirements an engine must meet. The interface would carry the statements, not define them. *(feedback wanted)*
+- [Working decisions](#working-decisions): New WD-20 to WD-23 from comments on OQ-1 and OQ-5: Guidance Source, what a Knowledge Base is, default selection, and Knowledge Base requirements. WD-5 and WD-11 use the new name. *(feedback wanted)*
+- [Open questions](#open-questions): OQ-1 and OQ-22 resolved by WD-20 and WD-21. OQ-5 narrowed to the technical questions about identifiers, versions, and provenance. New OQ-26 on signing Knowledge Bases. *(feedback wanted)*
 - [Executive Summary](#executive-summary): The guide now opens with this summary and a separate Scope. Use cases, basis and history, and related work moved to the Background chapter.
+- [Knowledge Bases](#knowledge-bases): Schedule Authority is now called Guidance Source in this figure.
+- [Knowledge Bases](#knowledge-bases): Knowledge Base naming and local changes moved to the new sections below. "Authority" is now "Guidance Source".
+- [Capability discovery](#capability-discovery): Added Knowledge Base requirements to what discovery may describe.
 
 ---
 
@@ -87,8 +101,14 @@ request immunization decision support and the engines that provide it.
 <!-- CONFIRM: Items marked "(not covered by any current topic)" were added
 to meet the new Scope rule; confirm that no InteropHub topic covers each. -->
 
+> **Changed in v0.4.0, feedback wanted:** Added: what a Knowledge Base contains, how it differs from published guidance, and whether a Guidance Source is authoritative are out of scope.
+
 - Clinical decision logic, vaccination schedules, forecasting methods, and how
   an engine computes its results (not covered by any current topic).
+- What a Knowledge Base contains, how it is structured, and how it differs
+  from published guidance; and whether a Guidance Source is authoritative
+  (not covered by any current topic; see
+  [What a Knowledge Base is](content/02-knowledge-bases-and-capabilities.md#knowledge-base-concept)).
 - How Contextual Conditions are collected, inferred, maintained, or governed,
   and how an engine uses them. What a Contextual Condition *is* belongs to
   [topic 7](https://informatics.immregistries.org/hub/es/topic/7).
@@ -153,7 +173,7 @@ revised. This Topic Reference is where the scope is stated in full
 | Work | Relationship |
 |---|---|
 | [ImmDS 1.0.0](https://hl7.org/fhir/us/immds/) | The published R4 interface this work extends. |
-| [CDS Contextual Conditions, topic 7](https://informatics.immregistries.org/hub/es/topic/7) ([Topic Reference](https://immregistries.github.io/contextual-conditions/latest/)) | Defines what a Contextual Condition is, how Schedule Authorities define conditions, and how condition code systems are published. This topic defines how conditions travel in the FHIR request and how support is reported; see [Contextual Conditions in the request](content/01-service-interaction.md#contextual-conditions). |
+| [CDS Contextual Conditions, topic 7](https://informatics.immregistries.org/hub/es/topic/7) ([Topic Reference](https://immregistries.github.io/contextual-conditions/latest/)) | Defines what a Contextual Condition is, how Guidance Sources (there called Schedule Authorities) define conditions, and how condition code systems are published. This topic defines how conditions travel in the FHIR request and how support is reported; see [Contextual Conditions in the request](content/01-service-interaction.md#contextual-conditions). |
 | [HL7 v2 Contextual Conditions Exchange, topic 137](https://informatics.immregistries.org/hub/es/topic/137) | The HL7 v2 representation of Contextual Conditions. |
 | CDS Hooks | Calls decision support at points in an EHR workflow and turns results into clinician-facing cards. A CDS Hooks service can call an ImmDS + HALO engine rather than rebuild forecasting logic, and can gather patient information from other systems, which this interface leaves out. The two are complementary layers. |
 | CDC Clinical Decision Support for Immunization (CDSi) and other forecasting methods | CDSi and the methods behind other national and commercial engines are complementary. This interface is a common layer through which they can be reached; it does not replace them. |
@@ -190,25 +210,27 @@ Each term is defined once here and linked from elsewhere. Terms owned by
 [topic 7](https://informatics.immregistries.org/hub/es/topic/7) link to its
 definitions rather than repeating them.
 
-| Term | Working definition |
-|---|---|
-| **Requesting system** | The system that assembles the patient information and asks for evaluations and recommendations: an IIS, EHR, pharmacy system, public health application, CDS Hooks service, or testing platform. |
-| **CDS engine** | The service that evaluates the request against a Knowledge Base and returns evaluations and recommendations. Also called a forecaster. It is identified separately from the Knowledge Base and the Schedule Authority. See [Engine identity](content/02-knowledge-bases-and-capabilities.md#engine-identity). |
-| **Testing platform** | A requesting system that sends test cases and compares the engine's results with expected outcomes. |
-| **Assessment date** | The date for which the evaluation and forecast are calculated. It is normally today, and may be another date for testing or review. Contextual Conditions are asserted as applying on this date. |
-| **Immunization history** | The vaccination events supplied in the request, as recorded. |
-| **Evaluated history** | The immunization history after the engine has judged each dose against the guidance, expressed as dose evaluations. |
-| **Dose evaluation** | The engine's judgment of one supplied dose for one target disease: for example valid, not valid, or valid but not counted toward the series, with a reason. |
-| **Recommendation** | The engine's patient-specific forecast for one target disease, or for one vaccine where a specific vaccine is recommended: status, reason, dates, and related details. |
-| **Target disease** | The disease a dose or recommendation protects against. It is the organizing key of a recommendation, replacing the undefined idea of a "vaccine group" ([WD-13](content/90-working-decisions.md#wd-13)). |
-| **Forecast status** | Where the patient stands for a target disease, such as due, overdue, complete, or not recommended. Proposed as a standardized code set ([WD-14](content/90-working-decisions.md#wd-14)). |
-| **Forecast reason** | Why that status applies to this patient, such as a contraindication or a risk condition. More open than status, and may carry several codes. |
-| **Recommendation category** | How the Schedule Authority classifies the recommendation, such as routine, risk-based, shared clinical decision-making, or mandatory. It is not patient-specific. See [Recommendation category](content/03-evaluations-and-recommendations.md#recommendation-category). |
-| **Contextual Condition** | A coded, neutral fact about the patient's circumstances that may affect a recommendation. Defined by [topic 7](https://immregistries.github.io/contextual-conditions/latest/). HALO factors are Contextual Conditions. |
-| **Schedule Authority** | An organization or expert body that publishes immunization recommendations for clinical or public health use, such as a national advisory committee. It decides which factors affect its guidance and defines the Contextual Conditions its guidance needs, as described by [topic 7](https://immregistries.github.io/contextual-conditions/latest/#authorities). See [Knowledge Bases](content/02-knowledge-bases-and-capabilities.md#knowledge-bases). |
-| **Knowledge Base** | An identifiable, versioned, executable rule set that puts into operation guidance from one or more Schedule Authorities, possibly with jurisdictional or local adaptations. A CDS engine applies one Knowledge Base per request. See [Knowledge Bases](content/02-knowledge-bases-and-capabilities.md#knowledge-bases). |
-| **Support report** | The part of a response that says which submitted conditions and vaccine codes the engine used, ignored, did not support, or found invalid. |
-| **Capability discovery** | Asking an engine what it supports, such as its Knowledge Bases, code sets, and versions, before sending patient data. See [Capability discovery](content/02-knowledge-bases-and-capabilities.md#capability-discovery). |
+> **Changed in v0.4.0 (T-2, T-12, T-14, T-15), feedback wanted:** Terms now have IDs, so each can be commented on. Schedule Authority renamed Guidance Source; Knowledge Base now defined as the rule set as it sits in the engine.
+
+| ID | Term | Working definition |
+|---|---|---|
+| T-1 | **Requesting system** | The system that assembles the patient information and asks for evaluations and recommendations: an IIS, EHR, pharmacy system, public health application, CDS Hooks service, or testing platform. |
+| T-2 | **CDS engine** | The service that evaluates the request against a Knowledge Base and returns evaluations and recommendations. Also called a forecaster. It is identified separately from the Knowledge Base and the Guidance Source. See [Engine identity](content/02-knowledge-bases-and-capabilities.md#engine-identity). |
+| T-3 | **Testing platform** | A requesting system that sends test cases and compares the engine's results with expected outcomes. |
+| T-4 | **Assessment date** | The date for which the evaluation and forecast are calculated. It is normally today, and may be another date for testing or review. Contextual Conditions are asserted as applying on this date. |
+| T-5 | **Immunization history** | The vaccination events supplied in the request, as recorded. |
+| T-6 | **Evaluated history** | The immunization history after the engine has judged each dose against the guidance, expressed as dose evaluations. |
+| T-7 | **Dose evaluation** | The engine's judgment of one supplied dose for one target disease: for example valid, not valid, or valid but not counted toward the series, with a reason. |
+| T-8 | **Recommendation** | The engine's patient-specific forecast for one target disease, or for one vaccine where a specific vaccine is recommended: status, reason, dates, and related details. |
+| T-9 | **Target disease** | The disease a dose or recommendation protects against. It is the organizing key of a recommendation, replacing the undefined idea of a "vaccine group" ([WD-13](content/90-working-decisions.md#wd-13)). |
+| T-10 | **Forecast status** | Where the patient stands for a target disease, such as due, overdue, complete, or not recommended. Proposed as a standardized code set ([WD-14](content/90-working-decisions.md#wd-14)). |
+| T-11 | **Forecast reason** | Why that status applies to this patient, such as a contraindication or a risk condition. More open than status, and may carry several codes. |
+| T-12 | **Recommendation category** | How the Guidance Source classifies the recommendation, such as routine, risk-based, shared clinical decision-making, or mandatory. It is not patient-specific. See [Recommendation category](content/03-evaluations-and-recommendations.md#recommendation-category). |
+| T-13 | **Contextual Condition** | A coded, neutral fact about the patient's circumstances that may affect a recommendation. Defined by [topic 7](https://immregistries.github.io/contextual-conditions/latest/). HALO factors are Contextual Conditions. |
+| T-14 | **Guidance Source** | The organization or recommending body whose clinical guidance informs the CDS evaluation or recommendation, such as a national advisory committee or a health department's own policy. It decides which factors affect its guidance and defines the Contextual Conditions its guidance needs, as described by [topic 7](https://immregistries.github.io/contextual-conditions/latest/#authorities), which still calls it a Schedule Authority. Formerly called Schedule Authority here ([WD-20](content/90-working-decisions.md#wd-20)). See [Knowledge Bases](content/02-knowledge-bases-and-capabilities.md#knowledge-bases). |
+| T-15 | **Knowledge Base** | A named, versioned, complete rule set that a requesting system can select, as it actually sits in the engine. It puts into operation guidance from one or more Guidance Sources, together with any jurisdictional or local configuration. This interface does not define its contents. A CDS engine applies one Knowledge Base per request. See [Knowledge Bases](content/02-knowledge-bases-and-capabilities.md#knowledge-bases). |
+| T-16 | **Support report** | The part of a response that says which submitted conditions and vaccine codes the engine used, ignored, did not support, or found invalid. |
+| T-17 | **Capability discovery** | Asking an engine what it supports, such as its Knowledge Bases, code sets, and versions, before sending patient data. See [Capability discovery](content/02-knowledge-bases-and-capabilities.md#capability-discovery). |
 
 <!-- CONFIRM: These definitions are first drafts for the 12 November 2026 discussion. Expect them to change. -->
 
@@ -232,25 +254,29 @@ description, are written to be shown to clinicians.
 
 ## Request {#request}
 
-| Input | Purpose | Status |
-|---|---|---|
-| Assessment date | The date the forecast is calculated for | Required |
-| Patient | Date of birth is the minimum; other demographics are optional | Required |
-| Immunizations | The immunization history | Zero or more |
-| Contextual Conditions | Asserted facts beyond demographics and history | Zero or more |
-| Knowledge Base and version | Selects one Knowledge Base the engine offers | Optional; the engine's default if absent |
+> **Changed in v0.4.0 (REQ-5), feedback wanted:** Inputs now have IDs for comments. The Knowledge Base row now gives the defaults: the engine's default Knowledge Base, and that Knowledge Base's default version, usually the latest.
+
+| ID | Input | Purpose | Status |
+|---|---|---|---|
+| REQ-1 | Assessment date | The date the forecast is calculated for | Required |
+| REQ-2 | Patient | Date of birth is the minimum; other demographics are optional | Required |
+| REQ-3 | Immunizations | The immunization history | Zero or more |
+| REQ-4 | Contextual Conditions | Asserted facts beyond demographics and history | Zero or more |
+| REQ-5 | Knowledge Base and version | Selects one Knowledge Base the engine offers, and optionally its version | Optional. Without it, the engine's default Knowledge Base; without a version, that Knowledge Base's default version, usually the latest ([WD-22](content/90-working-decisions.md#wd-22)) |
 
 ## Response {#response}
 
-| Output | Purpose |
-|---|---|
-| Dose evaluations | One per supplied dose and target disease |
-| Recommendations | The patient-specific forecast |
-| Knowledge Base used | The rule set actually applied |
-| Engine identity | Proposed: the engine, version, and release that produced the result ([OQ-23](content/90-working-decisions.md#oq-23)) |
-| Support report | Submitted conditions and vaccine codes used, ignored, unsupported, or invalid |
-| Additional context suggested | Conditions the engine could use if they were supplied |
-| Messages | Informational notes, warnings, partial results, and blocking errors |
+> **Changed in v0.4.0 (RES-3), feedback wanted:** Outputs now have IDs for comments. The response names the Knowledge Base version applied, as well as the Knowledge Base.
+
+| ID | Output | Purpose |
+|---|---|---|
+| RES-1 | Dose evaluations | One per supplied dose and target disease |
+| RES-2 | Recommendations | The patient-specific forecast |
+| RES-3 | Knowledge Base used | The rule set and version actually applied |
+| RES-4 | Engine identity | Proposed: the engine, version, and release that produced the result ([OQ-23](content/90-working-decisions.md#oq-23)) |
+| RES-5 | Support report | Submitted conditions and vaccine codes used, ignored, unsupported, or invalid |
+| RES-6 | Additional context suggested | Conditions the engine could use if they were supplied |
+| RES-7 | Messages | Informational notes, warnings, partial results, and blocking errors |
 
 Results are temporary. They apply to the request that produced them and are
 replaced by the next evaluation, not updated in place. A requesting system may
@@ -283,7 +309,7 @@ flowchart TB
 *Figure 2. Topic 7 owns the concept. This topic owns how it is exchanged and how support is reported.*
 
 1. **How conditions travel.** Each asserted condition is sent as a coded fact
-   with a value. The condition is identified by its Schedule Authority's code
+   with a value. The condition is identified by its Guidance Source's code
    system. Only asserted conditions are sent. The FHIR representation is in
    [FHIR model](content/04-fhir-and-testing.md#fhir-model).
 2. **How support is declared.** See
@@ -314,15 +340,17 @@ conditions, not questionnaire responses.
 
 ## Knowledge Bases {#knowledge-bases}
 
-Schedule Authorities publish guidance. CDS engines run Knowledge Bases that put
+Guidance Sources publish guidance. CDS engines run Knowledge Bases that put
 that guidance into operation. Both are defined in
 [Terms](content/01-service-interaction.md#terms). This section covers how they appear in
 the interface.
 
+> **Changed in v0.4.0:** Schedule Authority is now called Guidance Source in this figure.
+
 ```mermaid
 flowchart LR
-  SA1["Schedule Authority A<br/>e.g., a national advisory committee"]
-  SA2["Schedule Authority B<br/>e.g., a travel medicine body"]
+  SA1["Guidance Source A<br/>e.g., a national advisory committee"]
+  SA2["Guidance Source B<br/>e.g., a travel medicine body"]
   SA3["Local or jurisdictional adaptation"]
   subgraph ENG["CDS engine"]
     direction TB
@@ -334,48 +362,136 @@ flowchart LR
   SA2 --> KB2
   SA3 --> KB2
   REQ["Request<br/>selects Knowledge Base 2"] --> KB2
-  KB2 --> RES["Response<br/>Knowledge Base used: 2<br/>each recommendation names<br/>the authority behind it"]
+  KB2 --> RES["Response<br/>Knowledge Base used: 2<br/>each recommendation names<br/>the Guidance Source behind it"]
 ```
 
-*Figure 3. A Knowledge Base may combine guidance from several Schedule Authorities. A request selects one whole Knowledge Base; it never mixes authorities itself.*
+*Figure 3. A Knowledge Base may combine guidance from several Guidance Sources. A request selects one whole Knowledge Base; it never mixes Guidance Sources itself.*
 
 <!-- CONFIRM: Figure 3 is the first version of the Knowledge Base graphic requested at the 29 October 2026 meeting. It needs review. -->
 
-- **One Knowledge Base per request.** A request may name a Knowledge Base, and
-  a version, from those the engine offers. The engine applies that one
-  Knowledge Base, or its default, and says which one it used.
-- **No mixing at request time.** If guidance from several authorities must be
-  combined, the engine publishes that combination as its own Knowledge Base.
-  The requesting system cannot assemble authorities in a request.
-- **Locally defined identifiers.** Each engine names its own Knowledge Bases.
-  There is no global registry.
-- **Local changes.** Whether a response should say when a Knowledge Base has
-  been configured or modified locally, and how, is open
-  ([OQ-22](content/90-working-decisions.md#oq-22)).
-- **Authority behind each result.** Within one Knowledge Base, different
-  recommendations may come from different authorities. For example, influenza
-  guidance from one authority and tuberculosis guidance from another, for the
-  same patient. A result can name the authority that applies to it.
+> **Changed in v0.4.0:** Knowledge Base naming and local changes moved to the new sections below. "Authority" is now "Guidance Source".
 
-**Roles.** This interface uses two roles, the Schedule Authority and the
-Knowledge Base. Publishing Contextual Condition code systems adds a third, the
+- **One Knowledge Base per request.** The engine applies one Knowledge Base
+  and one version, and says which it used. See
+  [Selecting a Knowledge Base](#knowledge-base-selection).
+- **No mixing at request time.** If guidance from several Guidance Sources
+  must be combined, the engine publishes that combination as its own
+  Knowledge Base. The requesting system cannot assemble Guidance Sources in a
+  request.
+- **Guidance Source behind each result.** Within one Knowledge Base, different
+  recommendations may come from different Guidance Sources. For example,
+  influenza guidance from one and tuberculosis guidance from another, for the
+  same patient. A result can name the Guidance Source that applies to it.
+
+> **Changed in v0.4.0, feedback wanted:** "Schedule Authority" renamed "Guidance Source", after comments on OQ-1. The interface records where guidance comes from and does not judge whether a source is authoritative.
+
+**Roles.** This interface uses two roles, the Guidance Source and the
+Knowledge Base ([WD-20](content/90-working-decisions.md#wd-20)). The Guidance Source
+is where recommendations come from: the organization or recommending body
+whose clinical guidance informs the evaluation or recommendation. It may be a
+national advisory committee or public health agency, or a state or local
+health department's own policy. The Knowledge Base is what the engine actually
+applies, built from one or more Guidance Sources. The interface gives a way to
+say which Guidance Source is behind a result. Whether a source is
+authoritative, or a good source, is outside this interface. Earlier versions
+called the Guidance Source a "Schedule Authority"; "authority" suggested legal
+or enforcement power that many sources do not have.
+
+Publishing Contextual Condition code systems adds a third role, the
 terminology steward, defined by
 [topic 7](https://immregistries.github.io/contextual-conditions/latest/#authorities)
 together with how these three replace the four roles of earlier sources
-([WD-11](content/90-working-decisions.md#wd-11)). Whether "Schedule
-Authority" is the right name is open
-([OQ-1](content/90-working-decisions.md#oq-1)).
+([WD-11](content/90-working-decisions.md#wd-11)).
 
-Where the authority is recorded is under discussion
-([OQ-6](content/90-working-decisions.md#oq-6)). FHIR currently allows at most
-one `authority` on `ImmunizationEvaluation` and on `ImmunizationRecommendation`,
-at the resource level, as a reference to an organization. Change requests
-propose allowing several, moving the recommendation's authority down to each
-recommendation, and possibly allowing a code rather than an organization
-reference (see [FHIR change requests](content/04-fhir-and-testing.md#change-requests)).
-Discussion so far has raised two concerns: whether authority is an attribute of
-the Knowledge Base, of each recommendation, or both, and whether recording it
-in several places will confuse readers.
+> **Changed in v0.4.0, feedback wanted:** Now says the FHIR element name, authority, could also change.
+
+Where the Guidance Source is recorded is under discussion
+([OQ-6](content/90-working-decisions.md#oq-6)). FHIR currently records it in the
+`authority` element, and allows at most one on `ImmunizationEvaluation` and on
+`ImmunizationRecommendation`, at the resource level, as a reference to an
+organization. Change requests propose allowing several, moving the
+recommendation's `authority` down to each recommendation, and possibly
+allowing a code rather than an organization reference (see
+[FHIR change requests](content/04-fhir-and-testing.md#change-requests)). Nothing in
+this interface is fixed at the technical level yet, so the element's name
+could also change to match. Discussion so far has raised two concerns: whether
+the Guidance Source is an attribute of the Knowledge Base, of each
+recommendation, or both, and whether recording it in several places will
+confuse readers.
+
+> **Changed in v0.4.0, feedback wanted:** New section, after comments on OQ-5 and OQ-22: a Knowledge Base is the rule set as it sits in the engine, and this interface does not define its contents.
+
+### What a Knowledge Base is {#knowledge-base-concept}
+
+A Knowledge Base is a named, complete body of rules that a requesting system
+can select. It is the rule set as it actually sits in the engine: the
+guidance it puts into operation, together with any configuration, local
+policy, and adjustments made where it runs. Some projects, such as CDSi,
+publish artifacts an engine may start from. A Knowledge Base is not that
+starting point. It is the final state in the engine.
+
+This interface does not define what a Knowledge Base contains, how it is
+structured, or how an engine turns a Guidance Source's guidance into results
+([WD-21](content/90-working-decisions.md#wd-21)). It says only that Knowledge Bases
+exist, that each is named and versioned, and that a request can select one.
+
+- **Named by each engine.** Each engine names its own Knowledge Bases. No
+  national or international registry is required, though nothing here
+  prevents one.
+- **No base-versus-local comparison.** The interface does not describe how a
+  Knowledge Base differs from published guidance or from any starting point.
+  Systems put guidance into operation in very different ways, and this
+  interface does not try to define them.
+- **Documentation by other means.** An engine still needs to document for its
+  users how its Knowledge Bases work. That is done outside this interface,
+  for example in system documentation. An engine may also publish more
+  detailed information about its Knowledge Bases, including through this
+  interface; nothing here prevents it.
+
+> **Changed in v0.4.0, feedback wanted:** New section, after comments on OQ-5: a Knowledge Base and its version are optional in a request, with defaults, and neither side has to support every Knowledge Base.
+
+### Selecting a Knowledge Base {#knowledge-base-selection}
+
+Many engines today offer one Knowledge Base in production and give no choice.
+This interface lets an engine offer more than one Knowledge Base, and more
+than one version of each, without requiring either
+([WD-22](content/90-working-decisions.md#wd-22)).
+
+- **Optional in the request.** A request may name a Knowledge Base and a
+  version. If it names no Knowledge Base, the engine applies its default. If
+  it names a Knowledge Base but no version, the engine applies that Knowledge
+  Base's default version, usually the latest.
+- **For choosing an alternative.** Naming a Knowledge Base is how a requesting
+  system chooses one other than the default, such as an earlier version or a
+  different jurisdiction's rules.
+- **No obligation on either side.** A requesting system does not need to know
+  every Knowledge Base an engine offers. An engine does not need to support
+  every Knowledge Base, or every past version of one.
+- **Named in the response.** The engine says which Knowledge Base and version
+  it applied.
+
+How Knowledge Bases and versions are identified, what status each version
+carries, how provenance is recorded, and whether a response warns when the
+version used is not the latest, are open
+([OQ-5](content/90-working-decisions.md#oq-5)). Whether Knowledge Bases should be
+signed or attested is also open
+([OQ-26](content/90-working-decisions.md#oq-26)).
+
+> **Changed in v0.4.0, feedback wanted:** New section, from community comments on OQ-5: a way for a Knowledge Base to state requirements an engine must meet. The interface would carry the statements, not define them.
+
+### Knowledge Base requirements {#knowledge-base-requirements}
+
+Community comments proposed that a Knowledge Base declare named requirements
+an engine must meet to run it, for example `AGE_BASED_1_0_0`,
+`RISK_BASED_1_0_0`, or `INTERNATIONAL_CODES_1_0_1`. An engine checks them to
+decide whether it can support that Knowledge Base.
+
+This interface would provide the mechanism: a place for a Knowledge Base to
+state its requirements, and for an engine to say, through
+[capability discovery](#capability-discovery), which ones it meets
+([WD-23](content/90-working-decisions.md#wd-23)). It would not define the
+requirements themselves. They would be defined and published separately, for
+example by a Guidance Source or a national effort.
 
 ## Documentation of the rule behind a result {#rule-documentation}
 
@@ -399,7 +515,7 @@ each engine's choice; the interface only needs a place to put them
 <!-- CONFIRM: Engine identity has been discussed by the group but not agreed. This section is a placeholder for discussion (OQ-23). -->
 
 The CDS engine is the software that runs a Knowledge Base. It is distinct from
-the Knowledge Base it applies and from the Schedule Authorities whose guidance
+the Knowledge Base it applies and from the Guidance Sources whose guidance
 that Knowledge Base puts into operation. One engine may offer several
 Knowledge Bases, and one Knowledge Base may run on more than one release of an
 engine.
@@ -418,12 +534,16 @@ before any patient data is sent. Keeping them apart stops the forecast response
 from becoming overloaded
 ([WD-6](content/90-working-decisions.md#wd-6)).
 
+> **Changed in v0.4.0:** Added Knowledge Base requirements to what discovery may describe.
+
 Discovery may describe:
 
 - the engine itself: product, version, and release (see
   [Engine identity](#engine-identity));
-- the Knowledge Bases offered, with versions, the Schedule Authorities they
-  draw on, effective dates, and documentation;
+- the Knowledge Bases offered, with versions, the Guidance Sources they draw
+  on, effective dates, and documentation;
+- the [Knowledge Base requirements](#knowledge-base-requirements) the engine
+  meets;
 - the code sets the engine uses, such as vaccine and Contextual Condition code
   systems, with their versions;
 - the target diseases each Knowledge Base forecasts, and the vaccines that
@@ -461,7 +581,7 @@ suggests two tiers:
 | Tier | Elements | Approach |
 |---|---|---|
 | Standardized | Target disease, forecast status, dose validity | A shared code set, ideally published at hl7.org, so any requesting system can act on the value without knowing the engine |
-| Published by the authority or engine | Forecast reason, series, season, recommendation category, dose number | Codes defined by the Schedule Authority or engine and published so they can be looked up. FHIR allows a standard code and a local code side by side in one element |
+| Published by the Guidance Source or engine | Forecast reason, series, season, recommendation category, dose number | Codes defined by the Guidance Source or engine and published so they can be looked up. FHIR allows a standard code and a local code side by side in one element |
 
 <!-- CONFIRM: The tier assignment of each element is a working proposal from the 17 September 2026 meeting. -->
 
@@ -512,21 +632,21 @@ Points from discussion so far:
 
 ## Recommendation category {#recommendation-category}
 
-Schedule Authorities increasingly classify recommendations: routine,
+Guidance Sources increasingly classify recommendations: routine,
 risk-based, shared clinical decision-making, catch-up, mandatory by law, or
 recommended but not mandatory. Without a way to send this classification,
 systems may drop or downgrade recommendations that are valid but look
 "optional".
 
-- The category is assigned by the Schedule Authority and passed on by the
+- The category is assigned by the Guidance Source and passed on by the
   engine unchanged. The interface does not interpret it or attach workflow to
   it.
 - It is optional. Without it, the timing, validity, and status of a
   recommendation mean the same.
 - It is distinct from forecast status (when), forecast reason (why for this
-  patient), and the authority (who).
-- Each authority defines its own categories. There is no international value
-  set, and categories may not map across authorities.
+  patient), and the Guidance Source (who).
+- Each Guidance Source defines its own categories. There is no international
+  value set, and categories may not map across Guidance Sources.
 
 A LOINC observation for *Immunization Recommendation Category* has been
 proposed for HL7 v2 messaging. How to represent it in FHIR is open
@@ -634,7 +754,7 @@ state.
 | Forecast interaction | `OperationDefinition` | ImmDS 1.0.0 used `$immds-forecast`; the September draft uses `$immds-halo-forecast` ([OQ-3](content/90-working-decisions.md#oq-3)) |
 | Patient | `Patient` | Date of birth is the minimum |
 | Immunization history | `Immunization` | |
-| Contextual Condition | `Observation` | Code from the Schedule Authority's code system, value in `value[x]`. A meaningful date is a separate condition, not `effective[x]` ([WD-12](content/90-working-decisions.md#wd-12)) |
+| Contextual Condition | `Observation` | Code from the Guidance Source's code system, value in `value[x]`. A meaningful date is a separate condition, not `effective[x]` ([WD-12](content/90-working-decisions.md#wd-12)) |
 | Supported or suggested condition | `ObservationDefinition` | |
 | Optional question set | `Questionnaire` | Answers map directly to conditions |
 | Dose evaluation | `ImmunizationEvaluation` | |
@@ -683,7 +803,7 @@ twice ([OQ-16](content/90-working-decisions.md#oq-16)).
 ## Testing and validation {#testing}
 
 Testing is the second use case in [Use cases](content/00-background.md#use-cases).
-Labeling a result with its authority shows where the guidance came from, but
+Labeling a result with its Guidance Source shows where the guidance came from, but
 not whether the engine applied it correctly. Only systematic, repeated testing
 shows that.
 
@@ -744,7 +864,7 @@ These scenarios test the design. They are not clinical guidance.
 | Unsupported condition: international travel asserted | The condition is reported as unsupported, and the effect on completeness is visible |
 | Broad condition leads to suggestions | Additional context suggested, such as destination and departure date |
 | Knowledge Base selected by identifier and version | The Knowledge Base actually used, or a clear error |
-| Two authorities for one patient: influenza from one, tuberculosis from another | Each recommendation names its authority within one Knowledge Base |
+| Two Guidance Sources for one patient: influenza from one, tuberculosis from another | Each recommendation names its Guidance Source within one Knowledge Base |
 | Combination vaccine: measles, mumps, and rubella | One recommendation with three target diseases |
 | Target disease not handled, such as rabies | Reported as not handled, not as a patient status |
 | Contraindication | Status and the specific reason |
@@ -766,19 +886,21 @@ resolved it.
 
 ## Working decisions {#decisions}
 
+> **Changed in v0.4.0 (WD-5, WD-11, WD-20, WD-21, WD-22, WD-23), feedback wanted:** New WD-20 to WD-23 from comments on OQ-1 and OQ-5: Guidance Source, what a Knowledge Base is, default selection, and Knowledge Base requirements. WD-5 and WD-11 use the new name.
+
 | ID | Working decision | Basis |
 |---|------------------|---------|
 | WD-1 | This Topic Reference is the single maintained source for the topic. The ImmDS + HALO FHIR IG working draft will become one of its products. | Project direction, November 2026 |
 | WD-2 | The interaction is stateless. The engine evaluates only what the current request contains. | ImmDS 1.0.0; scope statement |
 | WD-3 | Leaving out a Contextual Condition means unknown, not No, as defined by topic 7. | Topic 7 |
 | WD-4 | The requesting system asserts Contextual Conditions. The engine does not retrieve, infer, or interpret them from medical records. | Scope statement; February 2026 narrative draft |
-| WD-5 | One whole Knowledge Base is applied per request, and the response names it. Combinations of authorities are published by the engine as their own Knowledge Bases. | February 2026 narrative draft; topic 7 |
+| WD-5 | One whole Knowledge Base is applied per request, and the response names it. Combinations of Guidance Sources are published by the engine as their own Knowledge Bases. | February 2026 narrative draft; topic 7 |
 | WD-6 | Capability discovery is separate from the per-request support report. | Capability and transparency concept, 2025 |
 | WD-7 | Releases carry unresolved design choices openly rather than wait for a complete specification. The community corrects the content. | Project direction, November 2026 |
 | WD-8 | Scope follows the "Latest Proposed Language" on the HL7 Public Health Immunization Decision Support page. PSS-2764 is not being revised; this Topic Reference states the scope. | HL7 Public Health, 3 September 2026; project direction, November 2026 |
 | WD-9 | FHIR R6 is the target. There is no requirement for backward compatibility with ImmDS 1.0.0 on R4. An R4 back-port would be proposed later only if needed. Resolves OQ-4 and OQ-11. | Meetings of 3 and 17 September and 29 October 2026; project direction, November 2026 |
 | WD-10 | HALO is implemented as Contextual Conditions, defined by topic 7. This topic defines how conditions are exchanged in FHIR and how an engine reports support for them. | Topic 7 WD-5 and WD-6 |
-| WD-11 | This topic defines the Schedule Authority and Knowledge Base, because the interface selects, applies, and reports them whether or not Contextual Conditions are sent. Topic 7 defines the terminology steward and maps the four roles of earlier sources to these three. Resolves OQ-2. | Project direction, November 2026; topic 7 WD-10 |
+| WD-11 | This topic defines the Guidance Source (formerly Schedule Authority) and Knowledge Base, because the interface selects, applies, and reports them whether or not Contextual Conditions are sent. Topic 7 defines the terminology steward and maps the four roles of earlier sources to these three. Resolves OQ-2. | Project direction, November 2026; topic 7 WD-10 |
 | WD-12 | A date that matters to a condition is sent as its own date-valued condition, not in `Observation.effective[x]`. Resolves OQ-10. | Topic 7 WD-8 |
 | WD-13 | Results are organized by target disease. Target disease is always given and may repeat, one disease per repeat. "Vaccine group" is not used. The vaccine code is given only for a specific vaccine. | Meeting of 17 September 2026; FHIR-58655, FHIR-58952 |
 | WD-14 | Forecast status gets a standardized code set. Forecast reason stays more open and may carry several codes, such as a standard code with a legacy one. | Meeting of 3 September 2026 |
@@ -787,17 +909,24 @@ resolved it.
 | WD-17 | Questionnaires are optional extras that an engine may publish. They are not part of the forecast request. | February 2026 narrative draft; meeting of 29 October 2026 |
 | WD-18 | CDS Hooks is complementary. Calling CDS from EHR workflow, and gathering patient data from other systems, are outside this interface. | 2025 CDS Hooks comparison; meeting of 29 October 2026 |
 | WD-19 | SITT FITS, formerly NIST FITS and now maintained by Prometheus Computing, is the primary target testing platform. It is expected to test how CDS engines support HALO through Contextual Conditions. Earlier NIST R4 work is treated as history. | Project direction, November 2026; NIST Health IT Program transition |
+| WD-20 | "Schedule Authority" is renamed "Guidance Source": the organization or recommending body whose clinical guidance informs the CDS evaluation or recommendation. It may be a national body or a local policy. The interface records which Guidance Source is behind a result and does not judge whether a source is authoritative. Resolves OQ-1. | Community comments on OQ-1, November and December 2026; project direction, December 2026 |
+| WD-21 | A Knowledge Base is a named, complete rule set as it actually sits in the engine, including local configuration. The interface does not define its contents or structure, how it turns guidance into results, or how it differs from published guidance or any starting point. Engines document that by other means, and may publish more detail. Resolves OQ-22. | Meeting of 12 November 2026; project direction, December 2026 |
+| WD-22 | A request may name a Knowledge Base and a version. Without a Knowledge Base, the engine applies its default; without a version, that Knowledge Base's default version, usually the latest. Engines may offer several Knowledge Bases and versions but are not required to, and requesting systems need not know them all. | Meeting of 12 November 2026; current engine practice; project direction, December 2026 |
+| WD-23 | The interface may give a Knowledge Base a way to state named requirements an engine must meet, and an engine a way to say which it meets. It does not define the requirements; they are defined and published separately, for example by a Guidance Source. | Community comments on OQ-5, November 2026; project direction, December 2026 |
+<!-- CONFIRM: Topic 7 (CDS Contextual Conditions) still uses "Schedule Authority" and links here for its definition. Once WD-20 is settled, update topic 7 to use "Guidance Source". -->
 
 ## Open questions {#open-questions}
 
+> **Changed in v0.4.0 (OQ-1, OQ-5, OQ-22, OQ-26), feedback wanted:** OQ-1 and OQ-22 resolved by WD-20 and WD-21. OQ-5 narrowed to the technical questions about identifiers, versions, and provenance. New OQ-26 on signing Knowledge Bases.
+
 | ID | Question | Context | Status |
 |---|-----------|-----------|-----|
-| OQ-1 | Should "Schedule Authority" be renamed? | "Schedule" may be too narrow, and "authority" may suggest governance that does not exist. The name is in use in topics 1 and 7. | Open |
+| OQ-1 | Should "Schedule Authority" be renamed? | "Schedule" may be too narrow, and "authority" may suggest governance or legal power that does not exist. Names offered included Schedule Producer, Schedule Source, Recommending Body, Recommendation Source, and Guidance Source. The name is in use in topics 1 and 7. | Resolved by WD-20 |
 | OQ-2 | How do this topic's roles, the Schedule Authority and the Knowledge Base, together with topic 7's terminology steward, map to the four roles of earlier sources (Code System, Publishing, Namespace, and CDS Authority)? | Wording clarified in community comments, November 2026. | Resolved by WD-11 |
 | OQ-3 | Should the operation keep the name `$immds-forecast` or use `$immds-halo-forecast`? | With no compatibility requirement (WD-9), the choice is about what the name signals. | Open |
 | OQ-4 | Does the guide depend on the ImmDS 1.0.0 R4 guide? | | Resolved by WD-9 |
-| OQ-5 | How are Knowledge Bases identified, versioned, discovered, requested, and named in the response? | Identifiers are local to each engine. Parameters are placeholders. | Open |
-| OQ-6 | Where is the authority recorded: on the Knowledge Base, on each recommendation, or both? As an organization or as a code? | FHIR-56989, FHIR-56990, FHIR-57247. Concern about confusing readers with the same information in several places. Raised 29 October 2026. | Open |
+| OQ-5 | How are Knowledge Bases and their versions identified, requested, and named in the response? | Identifiers are local to each engine (WD-21), and parameters are placeholders. To settle: a consistent convention for names and version identifiers; provenance; how an older version is requested; a status for each version; and whether a response warns when the version used is not the latest. Supporting older versions is allowed, not required (WD-22). Discussed at the meeting of 12 November 2026. | Open |
+| OQ-6 | Where is the Guidance Source recorded: on the Knowledge Base, on each recommendation, or both? As an organization or as a code? | FHIR records it in the `authority` element; FHIR-56989, FHIR-56990, FHIR-57247. The element's name could also change. Concern about confusing readers with the same information in several places. Raised 29 October 2026. | Open |
 | OQ-7 | What is the minimum support report, and how does a requesting system tell complete, partial, and blocked results apart? | `OperationOutcome` alone, or with a response-level status. Draft list of message types. | Open |
 | OQ-8 | How is capability discovery delivered? | A dedicated operation, or published artifacts with an index. | Open |
 | OQ-9 | How is recommendation category represented in FHIR, and who governs its values? | A LOINC concept has been proposed for HL7 v2. | Open |
@@ -813,7 +942,10 @@ resolved it.
 | OQ-19 | How should vaccine codes be reported as recognized, not evaluated, or unknown, in discovery and in each response? | Proposed in the 2025 difference summary and the capability concept. | Open |
 | OQ-20 | When the dates differ by vaccine product or series pathway, does the engine return separate recommendations or one recommendation with several date sets? How are product, pathway, and dates linked? | COVID-19 and MenB examples. Relates to WD-13 (vaccine code only for a specific vaccine) and to series (FHIR-59486). Raised in community comments, November 2026. | Open |
 | OQ-21 | When several recommendations for one target disease differ by recommendation category, how does the requesting system tell them apart? Must the category be present in that case? | MMR example for a 6-month-old: a conditional risk-based recommendation and a future routine one. Relates to OQ-9. Raised in community comments, November 2026. | Open |
-| OQ-22 | When a Knowledge Base is configured or modified locally, should the response identify the changes? If so, how should they be communicated? | A Knowledge Base may include jurisdictional or local adaptations. Relates to WD-5. Raised in community comments, November 2026. | Open |
-| OQ-23 | Should a response identify the CDS engine, such as its product, version, and release, in addition to the Knowledge Base? If so, how? | Discussed by the group as useful, and distinct from the Knowledge Base and the Schedule Authority. See Engine identity in the Knowledge Bases chapter. Raised in community comments, November 2026. | Open |
+| OQ-22 | When a Knowledge Base is configured or modified locally, should the response identify the changes? If so, how should they be communicated? | A Knowledge Base may include jurisdictional or local adaptations. Relates to WD-5. Raised in community comments, November 2026. | Resolved by WD-21 |
+| OQ-23 | Should a response identify the CDS engine, such as its product, version, and release, in addition to the Knowledge Base? If so, how? | Discussed by the group as useful, and distinct from the Knowledge Base and the Guidance Source. See Engine identity in the Knowledge Bases chapter. Raised in community comments, November 2026. | Open |
 | OQ-24 | When a submitted Contextual Condition is used or influences a forecast, should it be returned with the recommendation for that target disease, in addition to the support report? | The support report covers the whole response. Relates to WD-13 and OQ-13. Raised in community comments, November 2026. | Open |
 | OQ-25 | What is the expected format of the support report? | OQ-7 asks what the report must contain. The September FHIR draft uses separate output parameters and `OperationOutcome`. Raised in community comments, November 2026. | Open |
+| OQ-26 | Should Knowledge Bases be signed or attested, so a version can be verified and past decisions documented? | Raised at the meeting of 12 November 2026 as a supply chain concern. This interface does not define how a Knowledge Base is built (WD-21). Needs more discussion. | Open |
+
+<!-- CONFIRM: The 12 November 2026 meeting (thread on OQ-5) raised that a deprecated Contextual Condition may need a way to name its replacement. That belongs to topic 7 (CDS Contextual Conditions); add it there so it is not lost. -->

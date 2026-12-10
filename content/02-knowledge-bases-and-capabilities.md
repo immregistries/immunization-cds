@@ -2,15 +2,17 @@
 
 ## Knowledge Bases {#knowledge-bases}
 
-Schedule Authorities publish guidance. CDS engines run Knowledge Bases that put
+Guidance Sources publish guidance. CDS engines run Knowledge Bases that put
 that guidance into operation. Both are defined in
 [Terms](01-service-interaction.md#terms). This section covers how they appear in
 the interface.
 
+<!-- changed v0.4.0: Schedule Authority is now called Guidance Source in this figure. -->
+
 ```{mermaid}
 flowchart LR
-  SA1["Schedule Authority A<br/>e.g., a national advisory committee"]
-  SA2["Schedule Authority B<br/>e.g., a travel medicine body"]
+  SA1["Guidance Source A<br/>e.g., a national advisory committee"]
+  SA2["Guidance Source B<br/>e.g., a travel medicine body"]
   SA3["Local or jurisdictional adaptation"]
   subgraph ENG["CDS engine"]
     direction TB
@@ -22,54 +24,142 @@ flowchart LR
   SA2 --> KB2
   SA3 --> KB2
   REQ["Request<br/>selects Knowledge Base 2"] --> KB2
-  KB2 --> RES["Response<br/>Knowledge Base used: 2<br/>each recommendation names<br/>the authority behind it"]
+  KB2 --> RES["Response<br/>Knowledge Base used: 2<br/>each recommendation names<br/>the Guidance Source behind it"]
 ```
 
-*Figure 3. A Knowledge Base may combine guidance from several Schedule Authorities. A request selects one whole Knowledge Base; it never mixes authorities itself.*
+*Figure 3. A Knowledge Base may combine guidance from several Guidance Sources. A request selects one whole Knowledge Base; it never mixes Guidance Sources itself.*
 
 <!-- CONFIRM: Figure 3 is the first version of the Knowledge Base graphic requested at the 29 October 2026 meeting. It needs review. -->
 
 <!-- anchor: one-knowledge-base -->
 
-- **One Knowledge Base per request.** A request may name a Knowledge Base, and
-  a version, from those the engine offers. The engine applies that one
-  Knowledge Base, or its default, and says which one it used.
-- **No mixing at request time.** If guidance from several authorities must be
-  combined, the engine publishes that combination as its own Knowledge Base.
-  The requesting system cannot assemble authorities in a request.
-- **Locally defined identifiers.** Each engine names its own Knowledge Bases.
-  There is no global registry.
-- **Local changes.** Whether a response should say when a Knowledge Base has
-  been configured or modified locally, and how, is open
-  ([OQ-22](90-working-decisions.md#oq-22)).
-- **Authority behind each result.** Within one Knowledge Base, different
-  recommendations may come from different authorities. For example, influenza
-  guidance from one authority and tuberculosis guidance from another, for the
-  same patient. A result can name the authority that applies to it.
+<!-- changed v0.4.0: Knowledge Base naming and local changes moved to the new sections below. "Authority" is now "Guidance Source". -->
+
+- **One Knowledge Base per request.** The engine applies one Knowledge Base
+  and one version, and says which it used. See
+  [Selecting a Knowledge Base](#knowledge-base-selection).
+- **No mixing at request time.** If guidance from several Guidance Sources
+  must be combined, the engine publishes that combination as its own
+  Knowledge Base. The requesting system cannot assemble Guidance Sources in a
+  request.
+- **Guidance Source behind each result.** Within one Knowledge Base, different
+  recommendations may come from different Guidance Sources. For example,
+  influenza guidance from one and tuberculosis guidance from another, for the
+  same patient. A result can name the Guidance Source that applies to it.
 
 <!-- anchor: roles -->
 
-**Roles.** This interface uses two roles, the Schedule Authority and the
-Knowledge Base. Publishing Contextual Condition code systems adds a third, the
+<!-- changed v0.4.0 feedback: "Schedule Authority" renamed "Guidance Source", after comments on OQ-1. The interface records where guidance comes from and does not judge whether a source is authoritative. -->
+
+**Roles.** This interface uses two roles, the Guidance Source and the
+Knowledge Base ([WD-20](90-working-decisions.md#wd-20)). The Guidance Source
+is where recommendations come from: the organization or recommending body
+whose clinical guidance informs the evaluation or recommendation. It may be a
+national advisory committee or public health agency, or a state or local
+health department's own policy. The Knowledge Base is what the engine actually
+applies, built from one or more Guidance Sources. The interface gives a way to
+say which Guidance Source is behind a result. Whether a source is
+authoritative, or a good source, is outside this interface. Earlier versions
+called the Guidance Source a "Schedule Authority"; "authority" suggested legal
+or enforcement power that many sources do not have.
+
+Publishing Contextual Condition code systems adds a third role, the
 terminology steward, defined by
 [topic 7](https://immregistries.github.io/contextual-conditions/latest/#authorities)
 together with how these three replace the four roles of earlier sources
-([WD-11](90-working-decisions.md#wd-11)). Whether "Schedule
-Authority" is the right name is open
-([OQ-1](90-working-decisions.md#oq-1)).
+([WD-11](90-working-decisions.md#wd-11)).
 
 <!-- anchor: authority-placement -->
 
-Where the authority is recorded is under discussion
-([OQ-6](90-working-decisions.md#oq-6)). FHIR currently allows at most
-one `authority` on `ImmunizationEvaluation` and on `ImmunizationRecommendation`,
-at the resource level, as a reference to an organization. Change requests
-propose allowing several, moving the recommendation's authority down to each
-recommendation, and possibly allowing a code rather than an organization
-reference (see [FHIR change requests](04-fhir-and-testing.md#change-requests)).
-Discussion so far has raised two concerns: whether authority is an attribute of
-the Knowledge Base, of each recommendation, or both, and whether recording it
-in several places will confuse readers.
+<!-- changed v0.4.0 feedback: Now says the FHIR element name, authority, could also change. -->
+
+Where the Guidance Source is recorded is under discussion
+([OQ-6](90-working-decisions.md#oq-6)). FHIR currently records it in the
+`authority` element, and allows at most one on `ImmunizationEvaluation` and on
+`ImmunizationRecommendation`, at the resource level, as a reference to an
+organization. Change requests propose allowing several, moving the
+recommendation's `authority` down to each recommendation, and possibly
+allowing a code rather than an organization reference (see
+[FHIR change requests](04-fhir-and-testing.md#change-requests)). Nothing in
+this interface is fixed at the technical level yet, so the element's name
+could also change to match. Discussion so far has raised two concerns: whether
+the Guidance Source is an attribute of the Knowledge Base, of each
+recommendation, or both, and whether recording it in several places will
+confuse readers.
+
+<!-- changed v0.4.0 feedback: New section, after comments on OQ-5 and OQ-22: a Knowledge Base is the rule set as it sits in the engine, and this interface does not define its contents. -->
+
+### What a Knowledge Base is {#knowledge-base-concept}
+
+A Knowledge Base is a named, complete body of rules that a requesting system
+can select. It is the rule set as it actually sits in the engine: the
+guidance it puts into operation, together with any configuration, local
+policy, and adjustments made where it runs. Some projects, such as CDSi,
+publish artifacts an engine may start from. A Knowledge Base is not that
+starting point. It is the final state in the engine.
+
+This interface does not define what a Knowledge Base contains, how it is
+structured, or how an engine turns a Guidance Source's guidance into results
+([WD-21](90-working-decisions.md#wd-21)). It says only that Knowledge Bases
+exist, that each is named and versioned, and that a request can select one.
+
+- **Named by each engine.** Each engine names its own Knowledge Bases. No
+  national or international registry is required, though nothing here
+  prevents one.
+- **No base-versus-local comparison.** The interface does not describe how a
+  Knowledge Base differs from published guidance or from any starting point.
+  Systems put guidance into operation in very different ways, and this
+  interface does not try to define them.
+- **Documentation by other means.** An engine still needs to document for its
+  users how its Knowledge Bases work. That is done outside this interface,
+  for example in system documentation. An engine may also publish more
+  detailed information about its Knowledge Bases, including through this
+  interface; nothing here prevents it.
+
+<!-- changed v0.4.0 feedback: New section, after comments on OQ-5: a Knowledge Base and its version are optional in a request, with defaults, and neither side has to support every Knowledge Base. -->
+
+### Selecting a Knowledge Base {#knowledge-base-selection}
+
+Many engines today offer one Knowledge Base in production and give no choice.
+This interface lets an engine offer more than one Knowledge Base, and more
+than one version of each, without requiring either
+([WD-22](90-working-decisions.md#wd-22)).
+
+- **Optional in the request.** A request may name a Knowledge Base and a
+  version. If it names no Knowledge Base, the engine applies its default. If
+  it names a Knowledge Base but no version, the engine applies that Knowledge
+  Base's default version, usually the latest.
+- **For choosing an alternative.** Naming a Knowledge Base is how a requesting
+  system chooses one other than the default, such as an earlier version or a
+  different jurisdiction's rules.
+- **No obligation on either side.** A requesting system does not need to know
+  every Knowledge Base an engine offers. An engine does not need to support
+  every Knowledge Base, or every past version of one.
+- **Named in the response.** The engine says which Knowledge Base and version
+  it applied.
+
+How Knowledge Bases and versions are identified, what status each version
+carries, how provenance is recorded, and whether a response warns when the
+version used is not the latest, are open
+([OQ-5](90-working-decisions.md#oq-5)). Whether Knowledge Bases should be
+signed or attested is also open
+([OQ-26](90-working-decisions.md#oq-26)).
+
+<!-- changed v0.4.0 feedback: New section, from community comments on OQ-5: a way for a Knowledge Base to state requirements an engine must meet. The interface would carry the statements, not define them. -->
+
+### Knowledge Base requirements {#knowledge-base-requirements}
+
+Community comments proposed that a Knowledge Base declare named requirements
+an engine must meet to run it, for example `AGE_BASED_1_0_0`,
+`RISK_BASED_1_0_0`, or `INTERNATIONAL_CODES_1_0_1`. An engine checks them to
+decide whether it can support that Knowledge Base.
+
+This interface would provide the mechanism: a place for a Knowledge Base to
+state its requirements, and for an engine to say, through
+[capability discovery](#capability-discovery), which ones it meets
+([WD-23](90-working-decisions.md#wd-23)). It would not define the
+requirements themselves. They would be defined and published separately, for
+example by a Guidance Source or a national effort.
 
 ## Documentation of the rule behind a result {#rule-documentation}
 
@@ -93,7 +183,7 @@ each engine's choice; the interface only needs a place to put them
 <!-- CONFIRM: Engine identity has been discussed by the group but not agreed. This section is a placeholder for discussion (OQ-23). -->
 
 The CDS engine is the software that runs a Knowledge Base. It is distinct from
-the Knowledge Base it applies and from the Schedule Authorities whose guidance
+the Knowledge Base it applies and from the Guidance Sources whose guidance
 that Knowledge Base puts into operation. One engine may offer several
 Knowledge Bases, and one Knowledge Base may run on more than one release of an
 engine.
@@ -112,12 +202,16 @@ before any patient data is sent. Keeping them apart stops the forecast response
 from becoming overloaded
 ([WD-6](90-working-decisions.md#wd-6)).
 
+<!-- changed v0.4.0: Added Knowledge Base requirements to what discovery may describe. -->
+
 Discovery may describe:
 
 - the engine itself: product, version, and release (see
   [Engine identity](#engine-identity));
-- the Knowledge Bases offered, with versions, the Schedule Authorities they
-  draw on, effective dates, and documentation;
+- the Knowledge Bases offered, with versions, the Guidance Sources they draw
+  on, effective dates, and documentation;
+- the [Knowledge Base requirements](#knowledge-base-requirements) the engine
+  meets;
 - the code sets the engine uses, such as vaccine and Contextual Condition code
   systems, with their versions;
 - the target diseases each Knowledge Base forecasts, and the vaccines that
