@@ -7,8 +7,6 @@ that guidance into operation. Both are defined in
 [Terms](01-service-interaction.md#terms). This section covers how they appear in
 the interface.
 
-<!-- changed v0.4.0: Schedule Authority is now called Guidance Source in this figure. -->
-
 ```{mermaid}
 flowchart LR
   SA1["Guidance Source A<br/>e.g., a national advisory committee"]
@@ -33,8 +31,6 @@ flowchart LR
 
 <!-- anchor: one-knowledge-base -->
 
-<!-- changed v0.4.0: Knowledge Base naming and local changes moved to the new sections below. "Authority" is now "Guidance Source". -->
-
 - **One Knowledge Base per request.** The engine applies one Knowledge Base
   and one version, and says which it used. See
   [Selecting a Knowledge Base](#knowledge-base-selection).
@@ -48,8 +44,6 @@ flowchart LR
   same patient. A result can name the Guidance Source that applies to it.
 
 <!-- anchor: roles -->
-
-<!-- changed v0.4.0 feedback: "Schedule Authority" renamed "Guidance Source", after comments on OQ-1. The interface records where guidance comes from and does not judge whether a source is authoritative. -->
 
 **Roles.** This interface uses two roles, the Guidance Source and the
 Knowledge Base ([WD-20](90-working-decisions.md#wd-20)). The Guidance Source
@@ -71,10 +65,13 @@ together with how these three replace the four roles of earlier sources
 
 <!-- anchor: authority-placement -->
 
-<!-- changed v0.4.0 feedback: Now says the FHIR element name, authority, could also change. -->
+<!-- changed v0.5.0 feedback: Added a pointer to CDS Schedule Source, which proposes codes for identifying Guidance Sources. From comments on Terms. -->
 
 Where the Guidance Source is recorded is under discussion
-([OQ-6](90-working-decisions.md#oq-6)). FHIR currently records it in the
+([OQ-6](90-working-decisions.md#oq-6)). If it is recorded as a code, the
+codes would come from
+[CDS Schedule Source](https://immregistries.github.io/cds-schedule-source/latest/),
+the topic that proposes how Guidance Sources are identified and tracked. FHIR currently records it in the
 `authority` element, and allows at most one on `ImmunizationEvaluation` and on
 `ImmunizationRecommendation`, at the resource level, as a reference to an
 organization. Change requests propose allowing several, moving the
@@ -86,8 +83,6 @@ could also change to match. Discussion so far has raised two concerns: whether
 the Guidance Source is an attribute of the Knowledge Base, of each
 recommendation, or both, and whether recording it in several places will
 confuse readers.
-
-<!-- changed v0.4.0 feedback: New section, after comments on OQ-5 and OQ-22: a Knowledge Base is the rule set as it sits in the engine, and this interface does not define its contents. -->
 
 ### What a Knowledge Base is {#knowledge-base-concept}
 
@@ -103,6 +98,14 @@ structured, or how an engine turns a Guidance Source's guidance into results
 ([WD-21](90-working-decisions.md#wd-21)). It says only that Knowledge Bases
 exist, that each is named and versioned, and that a request can select one.
 
+<!-- changed v0.5.0 feedback: New first item: selecting a Knowledge Base also selects the codes it understands for vaccines and Contextual Conditions. From comments on Knowledge Bases. -->
+
+- **Its own codes.** A Knowledge Base understands vaccines and Contextual
+  Conditions through particular code systems, such as CVX for vaccines and a
+  Guidance Source's code system for conditions, and uses particular
+  conditions. Selecting a Knowledge Base therefore also selects how the
+  request must express vaccines and conditions, and which conditions can
+  affect the result ([WD-24](90-working-decisions.md#wd-24)).
 - **Named by each engine.** Each engine names its own Knowledge Bases. No
   national or international registry is required, though nothing here
   prevents one.
@@ -115,8 +118,6 @@ exist, that each is named and versioned, and that a request can select one.
   for example in system documentation. An engine may also publish more
   detailed information about its Knowledge Bases, including through this
   interface; nothing here prevents it.
-
-<!-- changed v0.4.0 feedback: New section, after comments on OQ-5: a Knowledge Base and its version are optional in a request, with defaults, and neither side has to support every Knowledge Base. -->
 
 ### Selecting a Knowledge Base {#knowledge-base-selection}
 
@@ -145,7 +146,7 @@ version used is not the latest, are open
 signed or attested is also open
 ([OQ-26](90-working-decisions.md#oq-26)).
 
-<!-- changed v0.4.0 feedback: New section, from community comments on OQ-5: a way for a Knowledge Base to state requirements an engine must meet. The interface would carry the statements, not define them. -->
+<!-- changed v0.5.0 feedback: Added that a Knowledge Base's description and requirements place responsibilities on both the engine and the requesting system. From comments on Knowledge Bases. -->
 
 ### Knowledge Base requirements {#knowledge-base-requirements}
 
@@ -160,6 +161,25 @@ state its requirements, and for an engine to say, through
 ([WD-23](90-working-decisions.md#wd-23)). It would not define the
 requirements themselves. They would be defined and published separately, for
 example by a Guidance Source or a national effort.
+
+<!-- anchor: both-sides -->
+
+Requirements are closely tied to declaring support for specific Contextual
+Conditions and vaccine codes ([OQ-19](90-working-decisions.md#oq-19)). The
+working position is that an engine can report and describe each Knowledge
+Base it offers and what that Knowledge Base supports, and that this
+description places responsibilities on both sides
+([WD-24](90-working-decisions.md#wd-24)):
+
+- **The engine** must meet the Knowledge Base's requirements to run it.
+- **The requesting system** must be able to send what the Knowledge Base
+  understands. If a Knowledge Base uses CVX codes for vaccines, the
+  requesting system must send CVX codes. If it uses certain Contextual
+  Conditions, its results can take them into account only if the requesting
+  system supplies them.
+
+What the description looks like, and how a requesting system checks it before
+sending a request, is open ([OQ-30](90-working-decisions.md#oq-30)).
 
 ## Documentation of the rule behind a result {#rule-documentation}
 
@@ -202,7 +222,7 @@ before any patient data is sent. Keeping them apart stops the forecast response
 from becoming overloaded
 ([WD-6](90-working-decisions.md#wd-6)).
 
-<!-- changed v0.4.0: Added Knowledge Base requirements to what discovery may describe. -->
+<!-- changed v0.5.0 feedback: Code sets are now described for each Knowledge Base, so a requesting system knows what to send. From comments on Knowledge Bases. -->
 
 Discovery may describe:
 
@@ -212,8 +232,10 @@ Discovery may describe:
   on, effective dates, and documentation;
 - the [Knowledge Base requirements](#knowledge-base-requirements) the engine
   meets;
-- the code sets the engine uses, such as vaccine and Contextual Condition code
-  systems, with their versions;
+- for each Knowledge Base, the code sets it uses, such as vaccine and
+  Contextual Condition code systems, with their versions, so a requesting
+  system knows what it must send
+  ([WD-24](90-working-decisions.md#wd-24));
 - the target diseases each Knowledge Base forecasts, and the vaccines that
   count toward each;
 - vaccine codes recognized, with a status for each: recognized but not a valid

@@ -72,6 +72,33 @@ the change requests are heading. At least one implementer prefers to build as
 close to the expected final form as possible, so as not to split its interface
 twice ([OQ-16](90-working-decisions.md#oq-16)).
 
+<!-- changed v0.5.0 feedback: New section. Questions from HLN Consulting's ICE working model on representing its proposed output in FHIR, with candidate elements to discuss. -->
+
+## Representing condition effects {#condition-effects-fhir}
+
+The ICE working model (see
+[How Contextual Conditions affect a result](03-evaluations-and-recommendations.md#condition-effects))
+asks how its proposed output can be represented in FHIR, starting from
+`ImmunizationRecommendation` as it is being developed in the R6 incubator:
+
+- **Existing capability.** How far can existing FHIR resources, elements, and
+  terminology carry the proposed output?
+- **Gaps.** What information or relationships cannot be represented with
+  existing standards?
+- **Changes.** What additions to this guide, the underlying FHIR resources,
+  or terminology are needed?
+
+Existing elements of each recommendation that may be candidates include
+`contraindicatedVaccineCode` for contraindicated products,
+`supportingPatientInformation` for contributing conditions, `forecastReason`
+for reasons, and `description` for supplemental text. There is no element for
+a contraindicated antigen or a clinical determination, and recommendation
+category is already open ([OQ-9](90-working-decisions.md#oq-9)). Any change
+would follow the working direction of changing the resources rather than
+extending them ([WD-15](90-working-decisions.md#wd-15)).
+
+<!-- CONFIRM: The candidate elements are a starting point for discussion. The group has not reviewed whether they fit the proposed output, or how they appear in the current R6 incubator. -->
+
 ## Testing and validation {#testing}
 
 Testing is the second use case in [Use cases](00-background.md#use-cases).
@@ -133,6 +160,8 @@ structure ([OQ-17](90-working-decisions.md#oq-17)).
 
 These scenarios test the design. They are not clinical guidance.
 
+<!-- changed v0.5.0 feedback: Added five examples from HLN Consulting's ICE working model, one per clinical determination, replacing the general contraindication example. -->
+
 | Scenario | What the response must show |
 |---|---|
 | Baseline: date of birth and history, no conditions | Results from the default Knowledge Base. Conditions that were not sent are unknown, not No |
@@ -143,7 +172,11 @@ These scenarios test the design. They are not clinical guidance.
 | Two Guidance Sources for one patient: influenza from one, tuberculosis from another | Each recommendation names its Guidance Source within one Knowledge Base |
 | Combination vaccine: measles, mumps, and rubella | One recommendation with three target diseases |
 | Target disease not handled, such as rabies | Reported as not handled, not as a patient status |
-| Contraindication | Status and the specific reason |
+| Immunity: history of varicella disease | Not recommended, with the reason and the contributing condition ([OQ-24](90-working-decisions.md#oq-24)) |
+| Antigen contraindication: severe allergic reaction to a previous vaccination | Not recommended, with the contraindicated antigen and the contributing condition ([OQ-28](90-working-decisions.md#oq-28)) |
+| Non-indication: maternal RSV vaccination, for infant RSV monoclonal antibody | Not recommended, with the reason not indicated and the contributing condition |
+| Vaccine product contraindication: pregnancy, for influenza | Recommended, with the contraindicated products |
+| Risk-based indication: chronic heart disease, RSV at 50 to 74 years | A risk-based recommendation now and a routine one at 75 ([OQ-21](90-working-decisions.md#oq-21)) |
 | Seasonal vaccine | The season the recommendation is for |
 | Dates differ by product: COVID-19, next dose at 4 or 8 weeks | Which dates apply to which product ([OQ-20](90-working-decisions.md#oq-20)) |
 | Risk-based and routine recommendations for MMR at 6 months | Both recommendations, each with its category, without appearing to conflict ([OQ-21](90-working-decisions.md#oq-21)) |

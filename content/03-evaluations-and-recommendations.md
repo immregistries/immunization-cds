@@ -65,6 +65,18 @@ Points from discussion so far:
 - There is concern about mixing the strength of a recommendation with what is
   recommended.
 
+<!-- changed v0.5.0 feedback: New paragraph. From HLN Consulting's ICE working model: reasons and elements for contraindications, and a risk-based recommendation in place of Conditional. -->
+
+A working model from the team behind the ICE engine (see
+[How Contextual Conditions affect a result](#condition-effects)) proposes
+reasons such as *contraindicated antigen*, *contraindicated vaccine*, *not
+indicated*, and *risk indication*, with the contraindicated antigens or
+vaccine products listed in their own elements. That would make a
+contraindication traceable to what it applies to. For a risk-based
+indication, the model replaces today's **Conditional** status with a separate
+recommendation in the risk-based category, which bears on whether Conditional
+is needed as a status at all ([OQ-14](90-working-decisions.md#oq-14)).
+
 ## Recommendation category {#recommendation-category}
 
 Guidance Sources increasingly classify recommendations: routine,
@@ -112,11 +124,82 @@ be useful together. Here the recommendation category is what tells the two
 apart, which strains the point above that category is optional
 ([OQ-21](90-working-decisions.md#oq-21)).
 
+<!-- changed v0.5.0 feedback: New example. From HLN Consulting's ICE working model: RSV for an adult aged 50 to 74 with chronic heart disease, returned as a risk-based and a routine recommendation. -->
+
+The ICE working model gives a second example. For an unvaccinated patient
+aged 50 to 74 with chronic heart disease, the engine would return two RSV
+recommendations: a risk-based one, recommended now, naming the condition that
+led to it; and a routine one, recommended in the future at age 75. Today the
+same engine returns a single recommendation with the status Conditional and a
+high-risk reason. The model lists support for several recommendations for
+one target disease, each with its own category or immunization pathway, as
+an output need.
+
 In both cases, a requesting system that expects one recommendation per target
 disease may show only one, or treat them as conflicting. The response needs to
 make clear how the recommendations relate to each other.
 
 <!-- CONFIRM: Raised in community comments, November 2026; not yet discussed by the group. Confirm that MenB and COVID-19 are the right examples to name. -->
+
+<!-- changed v0.5.0 feedback: New section. From HLN Consulting's ICE working model (December 2026): five clinical determinations, the output they need, and an example of each. -->
+
+## How Contextual Conditions affect a result {#condition-effects}
+
+<!-- CONFIRM: This section reports a working model shared by HLN Consulting, the team behind the ICE engine, in December 2026. The group has not yet discussed it. The determination names, definitions, examples, and output fields are the model's, not agreed positions. -->
+
+When a Contextual Condition changes a result, the requesting system and the
+clinician need to know what changed and why. A working model from HLN
+Consulting, the team behind the ICE engine, sorts what a condition can lead
+to into five **clinical determinations**, with three kinds of outcome.
+
+| Clinical determination | What it establishes | Outcome |
+|---|---|---|
+| Immunity | The patient has acceptable evidence of immunity to a target disease, so vaccination that would otherwise apply is not indicated | Do not vaccinate for the target disease |
+| Antigen contraindication | No vaccine containing a given antigen should be given, because of an increased risk of serious harm or, in limited cases, concern about effectiveness | Do not vaccinate for the target disease |
+| Non-indication | Vaccination that would otherwise apply is not indicated, for another reason | Do not vaccinate for the target disease |
+| Vaccine product contraindication | One or more specific vaccine products should not be given, but vaccination against the target disease is not ruled out | Avoid specific products |
+| Risk-based indication | The patient's circumstances call for vaccination, or change a schedule that would otherwise apply | Vaccinate, or change the schedule |
+
+The requesting system asserts the condition
+([WD-4](90-working-decisions.md#wd-4)); the determination is what the engine
+concludes from it by applying the Knowledge Base. Whether a response should
+carry the determination, and from what code set, is open
+([OQ-27](90-working-decisions.md#oq-27)).
+
+<!-- anchor: condition-effects-output -->
+
+**Output the model proposes.** Beyond status and reason, a recommendation
+would carry:
+
+- its [recommendation category](#recommendation-category), such as routine,
+  shared clinical decision-making, risk-based, or if protection is desired;
+- the Contextual Conditions that contributed to it, in the codes of the
+  Knowledge Base applied ([OQ-24](90-working-decisions.md#oq-24));
+- the clinical determination they led to;
+- the contraindicated antigens or vaccine products, where there are any
+  ([OQ-28](90-working-decisions.md#oq-28));
+- supplemental guidance: narrative text to help interpret the result and
+  support clinical decisions ([OQ-29](90-working-decisions.md#oq-29)); and
+- where needed, more than one recommendation for a target disease (see
+  [More than one recommendation](#multiple-recommendations)).
+
+<!-- anchor: condition-effects-examples -->
+
+**Examples.** The model gives one example of each determination, comparing
+the engine's output today with the proposed output. Conditions are
+identified by CDSi codes. These examples illustrate the model; they are not
+clinical guidance.
+
+| Determination | Condition and target | Output today | Proposed output |
+|---|---|---|---|
+| Immunity | History of varicella disease; varicella | Not recommended; reason proof of immunity or disease documented | The same, plus category routine and the contributing condition |
+| Antigen contraindication | Severe allergic reaction to a previous vaccination; the antigen involved | No sign of the contraindication | Not recommended; reason contraindicated antigen; the contraindicated antigen as a target disease code; the contributing condition; supplemental text |
+| Non-indication | Maternal RSV vaccination; infant RSV monoclonal antibody | Forecast without considering the condition | Not recommended; reason not indicated; the contributing condition; supplemental text |
+| Vaccine product contraindication | Pregnancy; influenza | No sign of the product contraindication | Recommended, with dates; reasons due now and contraindicated vaccine; the contraindicated products as CVX codes; the contributing condition; supplemental text |
+| Risk-based indication | Chronic heart disease; RSV, unvaccinated, aged 50 to 74 | Conditional with a high-risk reason, or not recommended with the reason high-risk series complete, depending on the case | Two recommendations: risk-based, recommended now, with the contributing condition and supplemental text; and routine, recommended in the future at age 75 |
+
+How this output can be represented in FHIR is in
+[Representing condition effects](04-fhir-and-testing.md#condition-effects-fhir).
 
 ## Series, season, and doses remaining {#series-and-season}
 
@@ -170,3 +253,11 @@ the expected format of the support report
 is used or influences a forecast, it might also be returned with the
 recommendation for that target disease, not only in the support report
 ([OQ-24](90-working-decisions.md#oq-24)).
+
+<!-- changed v0.5.0 feedback: New paragraph. From HLN Consulting's ICE working model, which proposes returning the contributing conditions with each recommendation. -->
+
+The ICE working model proposes exactly that: each recommendation names the
+conditions that contributed to it and the clinical determination they led to
+(see [How Contextual Conditions affect a result](#condition-effects)). The
+support report would still cover every submitted condition, including those
+that changed nothing.

@@ -5,6 +5,8 @@ request immunization decision support and the engines that provide it.
 
 ## In scope {#in-scope}
 
+<!-- changed v0.5.0 feedback: Added the fifth item, how a result reports the conditions that affected it. From HLN Consulting's ICE working model. -->
+
 - The stateless request and response between a requesting system and a CDS
   engine: assessment date, patient, immunization history, and Contextual
   Conditions in; dose evaluations and recommendations out.
@@ -15,6 +17,8 @@ request immunization decision support and the engines that provide it.
 - How evaluations and recommendations are expressed: target disease, forecast
   status and reason, recommendation category, series, season, and similar
   elements.
+- How a result reports the Contextual Conditions that affected it and what
+  they led to, such as a contraindication or a risk-based indication.
 - Identifying the CDS engine itself, separately from its Knowledge Base, and
   capability discovery: asking an engine what it supports before any patient
   data is sent.
@@ -25,8 +29,6 @@ request immunization decision support and the engines that provide it.
 
 <!-- CONFIRM: Items marked "(not covered by any current topic)" were added
 to meet the new Scope rule; confirm that no InteropHub topic covers each. -->
-
-<!-- changed v0.4.0 feedback: Added: what a Knowledge Base contains, how it differs from published guidance, and whether a Guidance Source is authoritative are out of scope. -->
 
 - Clinical decision logic, vaccination schedules, forecasting methods, and how
   an engine computes its results (not covered by any current topic).

@@ -33,6 +33,10 @@ Current review records:
   used. Terms, Request, and Response rows gained IDs for comments. The other
   items remain open for a later version.
 
+- [2026-12-14-v0.5-review.md](2026-12-14-v0.5-review.md): the inputs to
+  version 0.5.0, HLN Consulting's ICE working model and the open web guide
+  threads on v0.4.0, and where each went.
+
 When a review input is resolved, note the outcome: accepted into `content/`,
 recorded as a working decision, kept as an open question, or declined with a
 reason.

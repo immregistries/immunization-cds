@@ -1,7 +1,7 @@
 # Executive Summary
 
 ::: {.status-notice}
-**Version 0.4.0: working preview for community reaction.**
+**Version 0.5.0: working preview for community reaction.**
 
 This is a working draft, not a standard, approved specification, ballot
 artifact, or clinical guidance. It gathers in one place what the Immunization
@@ -13,8 +13,6 @@ Corrections are welcome as comments on the published page, as GitHub issues,
 or in the
 [topic 1 meetings](https://informatics.immregistries.org/hub/es/topic/1).
 :::
-
-<!-- changed v0.4.0: The guide now opens with this summary and a separate Scope. Use cases, basis and history, and related work moved to the Background chapter. -->
 
 Immunization clinical decision support (CDS) engines evaluate a patient's
 immunization history and recommend the vaccinations due now or later. Many
@@ -36,3 +34,12 @@ interface with HALO, short for **H**ealth, **A**ge, **L**ifestyle,
 the subject of [topic 7](https://informatics.immregistries.org/hub/es/topic/7):
 neutral, coded facts about a patient's circumstances that the requesting system
 supplies and the engine may use.
+
+<!-- changed v0.5.0 feedback: New paragraph. From HLN Consulting's ICE working model: reporting how Contextual Conditions affected a result. From comments on Knowledge Bases: both sides' responsibilities. -->
+
+Each response names the Knowledge Base the engine applied and reports which
+submitted conditions it used. Version 0.5.0 adds a proposal from the team
+behind the ICE engine for reporting how conditions changed a result, such as a
+contraindication or a risk-based indication. It also adds the working position
+that a Knowledge Base sets what both sides must support: the engine must be
+able to run it, and the requesting system must send what it understands.

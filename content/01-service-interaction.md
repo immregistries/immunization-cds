@@ -24,7 +24,7 @@ Each term is defined once here and linked from elsewhere. Terms owned by
 definitions rather than repeating them.
 
 <!-- row-anchors -->
-<!-- changed v0.4.0 feedback rows=T-2,T-12,T-14,T-15: Terms now have IDs, so each can be commented on. Schedule Authority renamed Guidance Source; Knowledge Base now defined as the rule set as it sits in the engine. -->
+<!-- changed v0.5.0 feedback rows=T-14,T-15,T-18: T-14 links CDS Schedule Source for Guidance Source codes. T-15 adds the codes a Knowledge Base understands. New T-18, Clinical determination, from HLN Consulting's ICE working model. -->
 
 | ID | Term | Working definition |
 |---|---|---|
@@ -41,10 +41,11 @@ definitions rather than repeating them.
 | T-11 | **Forecast reason** | Why that status applies to this patient, such as a contraindication or a risk condition. More open than status, and may carry several codes. |
 | T-12 | **Recommendation category** | How the Guidance Source classifies the recommendation, such as routine, risk-based, shared clinical decision-making, or mandatory. It is not patient-specific. See [Recommendation category](03-evaluations-and-recommendations.md#recommendation-category). |
 | T-13 | **Contextual Condition** | A coded, neutral fact about the patient's circumstances that may affect a recommendation. Defined by [topic 7](https://immregistries.github.io/contextual-conditions/latest/). HALO factors are Contextual Conditions. |
-| T-14 | **Guidance Source** | The organization or recommending body whose clinical guidance informs the CDS evaluation or recommendation, such as a national advisory committee or a health department's own policy. It decides which factors affect its guidance and defines the Contextual Conditions its guidance needs, as described by [topic 7](https://immregistries.github.io/contextual-conditions/latest/#authorities), which still calls it a Schedule Authority. Formerly called Schedule Authority here ([WD-20](90-working-decisions.md#wd-20)). See [Knowledge Bases](02-knowledge-bases-and-capabilities.md#knowledge-bases). |
-| T-15 | **Knowledge Base** | A named, versioned, complete rule set that a requesting system can select, as it actually sits in the engine. It puts into operation guidance from one or more Guidance Sources, together with any jurisdictional or local configuration. This interface does not define its contents. A CDS engine applies one Knowledge Base per request. See [Knowledge Bases](02-knowledge-bases-and-capabilities.md#knowledge-bases). |
+| T-14 | **Guidance Source** | The organization or recommending body whose clinical guidance informs the CDS evaluation or recommendation, such as a national advisory committee or a health department's own policy. It decides which factors affect its guidance and defines the Contextual Conditions its guidance needs, as described by [topic 7](https://immregistries.github.io/contextual-conditions/latest/#authorities), which still calls it a Schedule Authority. Formerly called Schedule Authority here ([WD-20](90-working-decisions.md#wd-20)). Codes that identify Guidance Sources are proposed by [CDS Schedule Source](https://immregistries.github.io/cds-schedule-source/latest/). See [Knowledge Bases](02-knowledge-bases-and-capabilities.md#knowledge-bases). |
+| T-15 | **Knowledge Base** | A named, versioned, complete rule set that a requesting system can select, as it actually sits in the engine. It puts into operation guidance from one or more Guidance Sources, together with any jurisdictional or local configuration. It understands particular code systems for vaccines and Contextual Conditions ([WD-24](90-working-decisions.md#wd-24)). This interface does not define its contents. A CDS engine applies one Knowledge Base per request. See [Knowledge Bases](02-knowledge-bases-and-capabilities.md#knowledge-bases). |
 | T-16 | **Support report** | The part of a response that says which submitted conditions and vaccine codes the engine used, ignored, did not support, or found invalid. |
 | T-17 | **Capability discovery** | Asking an engine what it supports, such as its Knowledge Bases, code sets, and versions, before sending patient data. See [Capability discovery](02-knowledge-bases-and-capabilities.md#capability-discovery). |
+| T-18 | **Clinical determination** | Proposed: what a Contextual Condition led to in a result, such as immunity, an antigen or vaccine product contraindication, a non-indication, or a risk-based indication. The engine reaches it by applying the Knowledge Base; the requesting system asserts only the condition. See [How Contextual Conditions affect a result](03-evaluations-and-recommendations.md#condition-effects) ([OQ-27](90-working-decisions.md#oq-27)). |
 
 <!-- CONFIRM: These definitions are first drafts for the 12 November 2026 discussion. Expect them to change. -->
 
@@ -52,14 +53,22 @@ definitions rather than repeating them.
 
 <!-- anchor: requester-responsibility -->
 
+<!-- changed v0.5.0 feedback: Added that the requesting system sends information in the codes the selected Knowledge Base understands. From comments on Knowledge Bases. -->
+
 **The requesting system** supplies the best patient information it has:
 demographics, immunization history, and any known Contextual Conditions. It
-decides how that information is gathered. It is responsible for reading the
+sends them in the codes the selected Knowledge Base understands, such as CVX
+for vaccines where the Knowledge Base uses CVX
+([WD-24](90-working-decisions.md#wd-24)). It decides how that information is
+gathered. It is responsible for reading the
 support report and accounting for anything the engine did not consider.
 
 <!-- anchor: engine-responsibility -->
 
-**The CDS engine** produces results only from the request. It does not
+<!-- changed v0.5.0 feedback: Added that the engine must be able to run the Knowledge Base it applies. From comments on Knowledge Bases. -->
+
+**The CDS engine** must be able to run the Knowledge Base it applies, and
+produces results only from the request. It does not
 retrieve data from other systems, interpret medical records, infer missing
 information, or keep patient data between requests. It reports what it did
 and did not consider, because safety comes from making limits visible, not
@@ -75,7 +84,6 @@ description, are written to be shown to clinicians.
 ## Request {#request}
 
 <!-- row-anchors -->
-<!-- changed v0.4.0 feedback rows=REQ-5: Inputs now have IDs for comments. The Knowledge Base row now gives the defaults: the engine's default Knowledge Base, and that Knowledge Base's default version, usually the latest. -->
 
 | ID | Input | Purpose | Status |
 |---|---|---|---|
@@ -88,7 +96,7 @@ description, are written to be shown to clinicians.
 ## Response {#response}
 
 <!-- row-anchors -->
-<!-- changed v0.4.0 feedback rows=RES-3: Outputs now have IDs for comments. The response names the Knowledge Base version applied, as well as the Knowledge Base. -->
+<!-- changed v0.5.0 feedback rows=RES-8: New proposed output from HLN Consulting's ICE working model: the conditions that affected each recommendation and what they led to. -->
 
 | ID | Output | Purpose |
 |---|---|---|
@@ -99,6 +107,7 @@ description, are written to be shown to clinicians.
 | RES-5 | Support report | Submitted conditions and vaccine codes used, ignored, unsupported, or invalid |
 | RES-6 | Additional context suggested | Conditions the engine could use if they were supplied |
 | RES-7 | Messages | Informational notes, warnings, partial results, and blocking errors |
+| RES-8 | Condition effects | Proposed: for each recommendation, the Contextual Conditions that affected it and the clinical determination they led to. See [How Contextual Conditions affect a result](03-evaluations-and-recommendations.md#condition-effects) ([OQ-24](90-working-decisions.md#oq-24), [OQ-27](90-working-decisions.md#oq-27)) |
 
 Results are temporary. They apply to the request that produced them and are
 replaced by the next evaluation, not updated in place. A requesting system may

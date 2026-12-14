@@ -20,6 +20,8 @@ Source documents are listed here, not copied into the repository. The content in
 | *CDS Hooks and ImmDS + HALO* | 2025 | Relationship to CDS Hooks |
 | *Proposal: Immunization Recommendation Category* | 23 February 2026 | Recommendation category |
 | *Shared conclusions on Observation and Questionnaire* | 24 November 2025 | Questionnaire as an optional extra |
+| *Risk-Based Forecasting in the Immunization Calculation Engine (ICE): working model* (HLN Consulting) | 10 December 2026; working model, not public | Clinical determinations, proposed output with examples, FHIR questions (v0.5.0) |
+| Web guide comments on v0.4.0, threads on Terms and Knowledge Bases | 10 December 2026 | CDS Schedule Source link, Knowledge Base codes, responsibilities of both sides, WD-24 and OQ-30 (v0.5.0) |
 | ImmDS + HALO progress presentations | January–June 2026 | History of terminology and examples (v0.1.0) |
 
 To add a source, list it here and rewrite what it contributes into `content/`.
