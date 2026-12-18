@@ -25,7 +25,7 @@ request immunization decision support and the engines that provide it.
 
 ## Out of scope {#out-of-scope}
 
-<!-- changed v0.6.0 feedback: Added an item: judging whether past doses were given correctly. From comments on dose evaluation. -->
+<!-- changed v0.6.0: Added an item: judging whether past doses were given correctly. From comments on dose evaluation. -->
 
 <!-- CONFIRM: Items marked "(not covered by any current topic)" were added
 to meet the new Scope rule; confirm that no InteropHub topic covers each. -->

@@ -135,7 +135,7 @@ flowchart TB
 
 *Figure 2. Topic 7 owns the concept. This topic owns how it is exchanged and how support is reported.*
 
-<!-- changed v0.6.0 feedback: Added that support for a condition can be partial, by target disease or by use. From comments on Contextual Conditions. -->
+<!-- changed v0.6.0: Added that support for a condition can be partial, by target disease or by use. From comments on Contextual Conditions. -->
 
 1. **How conditions travel.** Each asserted condition is sent as a coded fact
    with a value. The condition is identified by its Guidance Source's code

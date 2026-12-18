@@ -63,21 +63,21 @@ could have been vaccinated.
 
 # What changed in v0.6.0
 
-- [Out of scope](#out-of-scope): Added an item: judging whether past doses were given correctly. From comments on dose evaluation. *(feedback wanted)*
-- [Contextual Conditions in the request](#contextual-conditions-in-the-request): Added that support for a condition can be partial, by target disease or by use. From comments on Contextual Conditions. *(feedback wanted)*
-- [Guidance and its implementation are not traced](#guidance-and-its-implementation-are-not-traced): New section explaining how OQ-22 was resolved: a Knowledge Base is the final configured version, and intermediate stages are not represented. From comments on OQ-22. *(feedback wanted)*
-- [Knowledge Base requirements](#knowledge-base-requirements): Reworded to explain the mechanism: discovery lists Knowledge Bases and lets a system retrieve details about each, some standardized and some specific to the engine. From comments on Knowledge Base requirements. *(feedback wanted)*
-- [Capability discovery](#capability-discovery): Historical vaccine codes are no longer called "not a valid vaccine"; Contextual Conditions can be described as supported for some target diseases or uses. From comments on capability discovery. *(feedback wanted)*
-- [Tiers of standardization](#tiers-of-standardization): New paragraph: the interface defines how elements are sent; which ones to implement is the implementer's decision. From comments on OQ-29. *(feedback wanted)*
-- [Forecast status and reason](#forecast-status-and-reason): Added that Conditional remains relevant when no patient-specific conditions are reported. From comments on forecast status. *(feedback wanted)*
-- [Recommendation category](#recommendation-category): The category now reflects the Guidance Source's intent rather than being passed on unchanged, since turning guidance into rules can need interpretation. From comments on recommendation category. *(feedback wanted)*
-- [More than one recommendation for a target disease](#more-than-one-recommendation-for-a-target-disease): Added the two ways several recommendations can relate: both apply, or alternative pathways. From comments on this section. *(feedback wanted)*
-- [How Contextual Conditions affect a result](#how-contextual-conditions-affect-a-result): New paragraph: most often a submitted condition has no effect on a given target disease. From comments on this section. *(feedback wanted)*
-- [How Contextual Conditions affect a result](#how-contextual-conditions-affect-a-result): New paragraph and WD-25: either the earliest date the Knowledge Base allows or the assessment date is acceptable, and a past date should not be over-interpreted. From comments on forecast dates. *(feedback wanted)*
-- [How Contextual Conditions affect a result](#how-contextual-conditions-affect-a-result): New paragraph and WD-26: dose evaluation says whether a dose counts toward the current recommendation, not whether it was given correctly. From comments on dose evaluation. *(feedback wanted)*
-- [Working decisions](#working-decisions): New WD-25 (forecast dates are not over-interpreted) and WD-26 (evaluation counts doses toward current recommendations, not past practice). From web guide comments. *(feedback wanted)*
-- [Open questions](#open-questions): OQ-14 and OQ-28 split, adding OQ-32 and OQ-33; OQ-16, OQ-24, OQ-29 reworded to the group's question; OQ-17 linked; OQ-27 notes ICE; new OQ-31. From web guide comments. *(feedback wanted)*
-- [Resolved questions](#resolved-questions): Resolved questions moved here from Open questions, keeping their IDs. From web guide comments. *(feedback wanted)*
+- [Out of scope](#out-of-scope): Added an item: judging whether past doses were given correctly. From comments on dose evaluation.
+- [Contextual Conditions in the request](#contextual-conditions-in-the-request): Added that support for a condition can be partial, by target disease or by use. From comments on Contextual Conditions.
+- [Guidance and its implementation are not traced](#guidance-and-its-implementation-are-not-traced): New section explaining how OQ-22 was resolved: a Knowledge Base is the final configured version, and intermediate stages are not represented. From comments on OQ-22.
+- [Knowledge Base requirements](#knowledge-base-requirements): Reworded to explain the mechanism: discovery lists Knowledge Bases and lets a system retrieve details about each, some standardized and some specific to the engine. From comments on Knowledge Base requirements.
+- [Capability discovery](#capability-discovery): Historical vaccine codes are no longer called "not a valid vaccine"; Contextual Conditions can be described as supported for some target diseases or uses. From comments on capability discovery.
+- [Tiers of standardization](#tiers-of-standardization): New paragraph: the interface defines how elements are sent; which ones to implement is the implementer's decision. From comments on OQ-29.
+- [Forecast status and reason](#forecast-status-and-reason): Added that Conditional remains relevant when no patient-specific conditions are reported. From comments on forecast status.
+- [Recommendation category](#recommendation-category): The category now reflects the Guidance Source's intent rather than being passed on unchanged, since turning guidance into rules can need interpretation. From comments on recommendation category.
+- [More than one recommendation for a target disease](#more-than-one-recommendation-for-a-target-disease): Added the two ways several recommendations can relate: both apply, or alternative pathways. From comments on this section.
+- [How Contextual Conditions affect a result](#how-contextual-conditions-affect-a-result): New paragraph: most often a submitted condition has no effect on a given target disease. From comments on this section.
+- [How Contextual Conditions affect a result](#how-contextual-conditions-affect-a-result): New paragraph and WD-25: either the earliest date the Knowledge Base allows or the assessment date is acceptable, and a past date should not be over-interpreted. From comments on forecast dates.
+- [How Contextual Conditions affect a result](#how-contextual-conditions-affect-a-result): New paragraph and WD-26: dose evaluation says whether a dose counts toward the current recommendation, not whether it was given correctly. From comments on dose evaluation.
+- [Working decisions](#working-decisions): New WD-25 (forecast dates are not over-interpreted) and WD-26 (evaluation counts doses toward current recommendations, not past practice). From web guide comments.
+- [Open questions](#open-questions): OQ-14 and OQ-28 split, adding OQ-32 and OQ-33; OQ-16, OQ-24, OQ-29 reworded to the group's question; OQ-17 linked; OQ-27 notes ICE; new OQ-31. From web guide comments.
+- [Resolved questions](#resolved-questions): Resolved questions moved here from Open questions, keeping their IDs. From web guide comments.
 
 ---
 
@@ -108,7 +108,7 @@ request immunization decision support and the engines that provide it.
 
 ## Out of scope {#out-of-scope}
 
-> **Changed in v0.6.0, feedback wanted:** Added an item: judging whether past doses were given correctly. From comments on dose evaluation.
+> **Changed in v0.6.0:** Added an item: judging whether past doses were given correctly. From comments on dose evaluation.
 
 <!-- CONFIRM: Items marked "(not covered by any current topic)" were added
 to meet the new Scope rule; confirm that no InteropHub topic covers each. -->
@@ -323,7 +323,7 @@ flowchart TB
 
 *Figure 2. Topic 7 owns the concept. This topic owns how it is exchanged and how support is reported.*
 
-> **Changed in v0.6.0, feedback wanted:** Added that support for a condition can be partial, by target disease or by use. From comments on Contextual Conditions.
+> **Changed in v0.6.0:** Added that support for a condition can be partial, by target disease or by use. From comments on Contextual Conditions.
 
 1. **How conditions travel.** Each asserted condition is sent as a coded fact
    with a value. The condition is identified by its Guidance Source's code
@@ -470,7 +470,7 @@ exist, that each is named and versioned, and that a request can select one.
   detailed information about its Knowledge Bases, including through this
   interface; nothing here prevents it.
 
-> **Changed in v0.6.0, feedback wanted:** New section explaining how OQ-22 was resolved: a Knowledge Base is the final configured version, and intermediate stages are not represented. From comments on OQ-22.
+> **Changed in v0.6.0:** New section explaining how OQ-22 was resolved: a Knowledge Base is the final configured version, and intermediate stages are not represented. From comments on OQ-22.
 
 ### Guidance and its implementation are not traced {#knowledge-base-not-traced}
 
@@ -522,7 +522,7 @@ an engine must meet to run it, for example `AGE_BASED_1_0_0`,
 `RISK_BASED_1_0_0`, or `INTERNATIONAL_CODES_1_0_1`. An engine checks them to
 decide whether it can support that Knowledge Base.
 
-> **Changed in v0.6.0, feedback wanted:** Reworded to explain the mechanism: discovery lists Knowledge Bases and lets a system retrieve details about each, some standardized and some specific to the engine. From comments on Knowledge Base requirements.
+> **Changed in v0.6.0:** Reworded to explain the mechanism: discovery lists Knowledge Bases and lets a system retrieve details about each, some standardized and some specific to the engine. From comments on Knowledge Base requirements.
 
 This interface would provide the mechanism, not the requirements. Through
 [capability discovery](#capability-discovery), a requesting system could
@@ -597,7 +597,7 @@ before any patient data is sent. Keeping them apart stops the forecast response
 from becoming overloaded
 ([WD-6](content/90-working-decisions.md#wd-6)).
 
-> **Changed in v0.6.0, feedback wanted:** Historical vaccine codes are no longer called "not a valid vaccine"; Contextual Conditions can be described as supported for some target diseases or uses. From comments on capability discovery.
+> **Changed in v0.6.0:** Historical vaccine codes are no longer called "not a valid vaccine"; Contextual Conditions can be described as supported for some target diseases or uses. From comments on capability discovery.
 
 Discovery may describe:
 
@@ -652,7 +652,7 @@ suggests two tiers:
 
 <!-- CONFIRM: The tier assignment of each element is a working proposal from the 17 September 2026 meeting. -->
 
-> **Changed in v0.6.0, feedback wanted:** New paragraph: the interface defines how elements are sent; which ones to implement is the implementer's decision. From comments on OQ-29.
+> **Changed in v0.6.0:** New paragraph: the interface defines how elements are sent; which ones to implement is the implementer's decision. From comments on OQ-29.
 
 Much of what this chapter describes is optional or recommended rather than
 required. The interface defines how an element is represented if it is
@@ -703,7 +703,7 @@ Points from discussion so far:
 - There is concern about mixing the strength of a recommendation with what is
   recommended.
 
-> **Changed in v0.6.0, feedback wanted:** Added that Conditional remains relevant when no patient-specific conditions are reported. From comments on forecast status.
+> **Changed in v0.6.0:** Added that Conditional remains relevant when no patient-specific conditions are reported. From comments on forecast status.
 
 A working model from the team behind the ICE engine (see
 [How Contextual Conditions affect a result](#condition-effects)) proposes
@@ -726,7 +726,7 @@ recommended but not mandatory. Without a way to send this classification,
 systems may drop or downgrade recommendations that are valid but look
 "optional".
 
-> **Changed in v0.6.0, feedback wanted:** The category now reflects the Guidance Source's intent rather than being passed on unchanged, since turning guidance into rules can need interpretation. From comments on recommendation category.
+> **Changed in v0.6.0:** The category now reflects the Guidance Source's intent rather than being passed on unchanged, since turning guidance into rules can need interpretation. From comments on recommendation category.
 
 - The category reflects the Guidance Source's intent, as its experts define
   it; it is not a determination made by the engine. Turning guidance into
@@ -778,7 +778,7 @@ high-risk reason. The model lists support for several recommendations for
 one target disease, each with its own category or immunization pathway, as
 an output need.
 
-> **Changed in v0.6.0, feedback wanted:** Added the two ways several recommendations can relate: both apply, or alternative pathways. From comments on this section.
+> **Changed in v0.6.0:** Added the two ways several recommendations can relate: both apply, or alternative pathways. From comments on this section.
 
 In both cases, a requesting system that expects one recommendation per target
 disease may show only one, or treat them as conflicting. The response needs to
@@ -813,7 +813,7 @@ concludes from it by applying the Knowledge Base. Whether a response should
 carry the determination, and from what code set, is open
 ([OQ-27](content/90-working-decisions.md#oq-27)).
 
-> **Changed in v0.6.0, feedback wanted:** New paragraph: most often a submitted condition has no effect on a given target disease. From comments on this section.
+> **Changed in v0.6.0:** New paragraph: most often a submitted condition has no effect on a given target disease. From comments on this section.
 
 Often a submitted condition has no effect on a given target disease. This is
 probably the most common case: a condition that matters for one target
@@ -854,7 +854,7 @@ clinical guidance.
 How this output can be represented in FHIR is in
 [Representing condition effects](content/04-fhir-and-testing.md#condition-effects-fhir).
 
-> **Changed in v0.6.0, feedback wanted:** New paragraph and WD-25: either the earliest date the Knowledge Base allows or the assessment date is acceptable, and a past date should not be over-interpreted. From comments on forecast dates.
+> **Changed in v0.6.0:** New paragraph and WD-25: either the earliest date the Knowledge Base allows or the assessment date is acceptable, and a past date should not be over-interpreted. From comments on forecast dates.
 
 **Forecast dates.** A condition is asserted as applying when the request is
 made; the request does not say when it began
@@ -870,7 +870,7 @@ evidence that the patient could or should have been vaccinated then
 the assessment date for a risk-based recommendation, so that a response does
 not imply the condition applied in the past.
 
-> **Changed in v0.6.0, feedback wanted:** New paragraph and WD-26: dose evaluation says whether a dose counts toward the current recommendation, not whether it was given correctly. From comments on dose evaluation.
+> **Changed in v0.6.0:** New paragraph and WD-26: dose evaluation says whether a dose counts toward the current recommendation, not whether it was given correctly. From comments on dose evaluation.
 
 **Dose evaluation.** Conditions can also affect whether a past dose counts.
 Evaluation in this interface says whether a dose counts toward the current
@@ -1122,7 +1122,7 @@ revisited. IDs are kept stable. A resolved question moves to
 
 ## Working decisions {#decisions}
 
-> **Changed in v0.6.0 (WD-25, WD-26), feedback wanted:** New WD-25 (forecast dates are not over-interpreted) and WD-26 (evaluation counts doses toward current recommendations, not past practice). From web guide comments.
+> **Changed in v0.6.0 (WD-25, WD-26):** New WD-25 (forecast dates are not over-interpreted) and WD-26 (evaluation counts doses toward current recommendations, not past practice). From web guide comments.
 
 | ID | Working decision | Basis |
 |---|------------------|---------|
@@ -1156,7 +1156,7 @@ revisited. IDs are kept stable. A resolved question moves to
 
 ## Open questions {#open-questions}
 
-> **Changed in v0.6.0 (OQ-14, OQ-16, OQ-17, OQ-24, OQ-27, OQ-28, OQ-29, OQ-31, OQ-32, OQ-33), feedback wanted:** OQ-14 and OQ-28 split, adding OQ-32 and OQ-33; OQ-16, OQ-24, OQ-29 reworded to the group's question; OQ-17 linked; OQ-27 notes ICE; new OQ-31. From web guide comments.
+> **Changed in v0.6.0 (OQ-14, OQ-16, OQ-17, OQ-24, OQ-27, OQ-28, OQ-29, OQ-31, OQ-32, OQ-33):** OQ-14 and OQ-28 split, adding OQ-32 and OQ-33; OQ-16, OQ-24, OQ-29 reworded to the group's question; OQ-17 linked; OQ-27 notes ICE; new OQ-31. From web guide comments.
 
 | ID | Question | Context | Status |
 |---|-----------|-----------|-----|
@@ -1191,7 +1191,7 @@ revisited. IDs are kept stable. A resolved question moves to
 
 ## Resolved questions {#resolved-questions}
 
-> **Changed in v0.6.0, feedback wanted:** Resolved questions moved here from Open questions, keeping their IDs. From web guide comments.
+> **Changed in v0.6.0:** Resolved questions moved here from Open questions, keeping their IDs. From web guide comments.
 
 Questions resolved by a working decision. They keep their IDs, so earlier
 links and comments still find them.

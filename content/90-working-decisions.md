@@ -8,7 +8,7 @@ revisited. IDs are kept stable. A resolved question moves to
 ## Working decisions {#decisions}
 
 <!-- row-anchors -->
-<!-- changed v0.6.0 feedback rows=WD-25,WD-26: New WD-25 (forecast dates are not over-interpreted) and WD-26 (evaluation counts doses toward current recommendations, not past practice). From web guide comments. -->
+<!-- changed v0.6.0 rows=WD-25,WD-26: New WD-25 (forecast dates are not over-interpreted) and WD-26 (evaluation counts doses toward current recommendations, not past practice). From web guide comments. -->
 
 | ID | Working decision | Basis |
 |---|------------------|---------|
@@ -43,7 +43,7 @@ revisited. IDs are kept stable. A resolved question moves to
 ## Open questions {#open-questions}
 
 <!-- row-anchors -->
-<!-- changed v0.6.0 feedback rows=OQ-14,OQ-16,OQ-17,OQ-24,OQ-27,OQ-28,OQ-29,OQ-31,OQ-32,OQ-33: OQ-14 and OQ-28 split, adding OQ-32 and OQ-33; OQ-16, OQ-24, OQ-29 reworded to the group's question; OQ-17 linked; OQ-27 notes ICE; new OQ-31. From web guide comments. -->
+<!-- changed v0.6.0 rows=OQ-14,OQ-16,OQ-17,OQ-24,OQ-27,OQ-28,OQ-29,OQ-31,OQ-32,OQ-33: OQ-14 and OQ-28 split, adding OQ-32 and OQ-33; OQ-16, OQ-24, OQ-29 reworded to the group's question; OQ-17 linked; OQ-27 notes ICE; new OQ-31. From web guide comments. -->
 
 | ID | Question | Context | Status |
 |---|-----------|-----------|-----|
@@ -78,7 +78,7 @@ revisited. IDs are kept stable. A resolved question moves to
 
 ## Resolved questions {#resolved-questions}
 
-<!-- changed v0.6.0 feedback: Resolved questions moved here from Open questions, keeping their IDs. From web guide comments. -->
+<!-- changed v0.6.0: Resolved questions moved here from Open questions, keeping their IDs. From web guide comments. -->
 
 Questions resolved by a working decision. They keep their IDs, so earlier
 links and comments still find them.

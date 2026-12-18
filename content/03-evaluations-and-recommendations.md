@@ -16,7 +16,7 @@ suggests two tiers:
 
 <!-- CONFIRM: The tier assignment of each element is a working proposal from the 17 September 2026 meeting. -->
 
-<!-- changed v0.6.0 feedback: New paragraph: the interface defines how elements are sent; which ones to implement is the implementer's decision. From comments on OQ-29. -->
+<!-- changed v0.6.0: New paragraph: the interface defines how elements are sent; which ones to implement is the implementer's decision. From comments on OQ-29. -->
 
 Much of what this chapter describes is optional or recommended rather than
 required. The interface defines how an element is represented if it is
@@ -71,7 +71,7 @@ Points from discussion so far:
 - There is concern about mixing the strength of a recommendation with what is
   recommended.
 
-<!-- changed v0.6.0 feedback: Added that Conditional remains relevant when no patient-specific conditions are reported. From comments on forecast status. -->
+<!-- changed v0.6.0: Added that Conditional remains relevant when no patient-specific conditions are reported. From comments on forecast status. -->
 
 A working model from the team behind the ICE engine (see
 [How Contextual Conditions affect a result](#condition-effects)) proposes
@@ -94,7 +94,7 @@ recommended but not mandatory. Without a way to send this classification,
 systems may drop or downgrade recommendations that are valid but look
 "optional".
 
-<!-- changed v0.6.0 feedback: The category now reflects the Guidance Source's intent rather than being passed on unchanged, since turning guidance into rules can need interpretation. From comments on recommendation category. -->
+<!-- changed v0.6.0: The category now reflects the Guidance Source's intent rather than being passed on unchanged, since turning guidance into rules can need interpretation. From comments on recommendation category. -->
 
 - The category reflects the Guidance Source's intent, as its experts define
   it; it is not a determination made by the engine. Turning guidance into
@@ -146,7 +146,7 @@ high-risk reason. The model lists support for several recommendations for
 one target disease, each with its own category or immunization pathway, as
 an output need.
 
-<!-- changed v0.6.0 feedback: Added the two ways several recommendations can relate: both apply, or alternative pathways. From comments on this section. -->
+<!-- changed v0.6.0: Added the two ways several recommendations can relate: both apply, or alternative pathways. From comments on this section. -->
 
 In both cases, a requesting system that expects one recommendation per target
 disease may show only one, or treat them as conflicting. The response needs to
@@ -181,7 +181,7 @@ concludes from it by applying the Knowledge Base. Whether a response should
 carry the determination, and from what code set, is open
 ([OQ-27](90-working-decisions.md#oq-27)).
 
-<!-- changed v0.6.0 feedback: New paragraph: most often a submitted condition has no effect on a given target disease. From comments on this section. -->
+<!-- changed v0.6.0: New paragraph: most often a submitted condition has no effect on a given target disease. From comments on this section. -->
 
 Often a submitted condition has no effect on a given target disease. This is
 probably the most common case: a condition that matters for one target
@@ -228,7 +228,7 @@ How this output can be represented in FHIR is in
 
 <!-- anchor: condition-effects-dates -->
 
-<!-- changed v0.6.0 feedback: New paragraph and WD-25: either the earliest date the Knowledge Base allows or the assessment date is acceptable, and a past date should not be over-interpreted. From comments on forecast dates. -->
+<!-- changed v0.6.0: New paragraph and WD-25: either the earliest date the Knowledge Base allows or the assessment date is acceptable, and a past date should not be over-interpreted. From comments on forecast dates. -->
 
 **Forecast dates.** A condition is asserted as applying when the request is
 made; the request does not say when it began
@@ -246,7 +246,7 @@ not imply the condition applied in the past.
 
 <!-- anchor: condition-effects-evaluation -->
 
-<!-- changed v0.6.0 feedback: New paragraph and WD-26: dose evaluation says whether a dose counts toward the current recommendation, not whether it was given correctly. From comments on dose evaluation. -->
+<!-- changed v0.6.0: New paragraph and WD-26: dose evaluation says whether a dose counts toward the current recommendation, not whether it was given correctly. From comments on dose evaluation. -->
 
 **Dose evaluation.** Conditions can also affect whether a past dose counts.
 Evaluation in this interface says whether a dose counts toward the current

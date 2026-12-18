@@ -115,7 +115,7 @@ exist, that each is named and versioned, and that a request can select one.
   detailed information about its Knowledge Bases, including through this
   interface; nothing here prevents it.
 
-<!-- changed v0.6.0 feedback: New section explaining how OQ-22 was resolved: a Knowledge Base is the final configured version, and intermediate stages are not represented. From comments on OQ-22. -->
+<!-- changed v0.6.0: New section explaining how OQ-22 was resolved: a Knowledge Base is the final configured version, and intermediate stages are not represented. From comments on OQ-22. -->
 
 ### Guidance and its implementation are not traced {#knowledge-base-not-traced}
 
@@ -167,7 +167,7 @@ an engine must meet to run it, for example `AGE_BASED_1_0_0`,
 `RISK_BASED_1_0_0`, or `INTERNATIONAL_CODES_1_0_1`. An engine checks them to
 decide whether it can support that Knowledge Base.
 
-<!-- changed v0.6.0 feedback: Reworded to explain the mechanism: discovery lists Knowledge Bases and lets a system retrieve details about each, some standardized and some specific to the engine. From comments on Knowledge Base requirements. -->
+<!-- changed v0.6.0: Reworded to explain the mechanism: discovery lists Knowledge Bases and lets a system retrieve details about each, some standardized and some specific to the engine. From comments on Knowledge Base requirements. -->
 
 This interface would provide the mechanism, not the requirements. Through
 [capability discovery](#capability-discovery), a requesting system could
@@ -244,7 +244,7 @@ before any patient data is sent. Keeping them apart stops the forecast response
 from becoming overloaded
 ([WD-6](90-working-decisions.md#wd-6)).
 
-<!-- changed v0.6.0 feedback: Historical vaccine codes are no longer called "not a valid vaccine"; Contextual Conditions can be described as supported for some target diseases or uses. From comments on capability discovery. -->
+<!-- changed v0.6.0: Historical vaccine codes are no longer called "not a valid vaccine"; Contextual Conditions can be described as supported for some target diseases or uses. From comments on capability discovery. -->
 
 Discovery may describe:
 
