@@ -16,6 +16,12 @@ suggests two tiers:
 
 <!-- CONFIRM: The tier assignment of each element is a working proposal from the 17 September 2026 meeting. -->
 
+<!-- changed v0.6.0 feedback: New paragraph: the interface defines how elements are sent; which ones to implement is the implementer's decision. From comments on OQ-29. -->
+
+Much of what this chapter describes is optional or recommended rather than
+required. The interface defines how an element is represented if it is
+sent; which elements to implement is each implementer's decision.
+
 ## Organized by target disease {#target-disease}
 
 <!-- anchor: target-disease-not-vaccine-group -->
@@ -56,7 +62,7 @@ Points from discussion so far:
   date, with a risk-based recommendation category where relevant.
 - **Not available** has been used to mean the engine does not forecast this
   target disease at all. That is arguably a capability, not a patient status
-  ([OQ-14](90-working-decisions.md#oq-14)).
+  ([OQ-32](90-working-decisions.md#oq-32)).
 - A contraindication should be traceable to its reason, for example
   "contraindicated", with the reason "allergy to neomycin".
 - Long-standing reason code sets exist. Mapping them is a wider conversation.
@@ -65,7 +71,7 @@ Points from discussion so far:
 - There is concern about mixing the strength of a recommendation with what is
   recommended.
 
-<!-- changed v0.5.0 feedback: New paragraph. From HLN Consulting's ICE working model: reasons and elements for contraindications, and a risk-based recommendation in place of Conditional. -->
+<!-- changed v0.6.0 feedback: Added that Conditional remains relevant when no patient-specific conditions are reported. From comments on forecast status. -->
 
 A working model from the team behind the ICE engine (see
 [How Contextual Conditions affect a result](#condition-effects)) proposes
@@ -74,8 +80,11 @@ indicated*, and *risk indication*, with the contraindicated antigens or
 vaccine products listed in their own elements. That would make a
 contraindication traceable to what it applies to. For a risk-based
 indication, the model replaces today's **Conditional** status with a separate
-recommendation in the risk-based category, which bears on whether Conditional
-is needed as a status at all ([OQ-14](90-working-decisions.md#oq-14)).
+recommendation in the risk-based category. When conditions are reported,
+an engine can return such more precise recommendations. When no
+patient-specific conditions are reported, Conditional remains relevant: it
+tells the user that the patient's circumstances may change the
+recommendation ([OQ-14](90-working-decisions.md#oq-14)).
 
 ## Recommendation category {#recommendation-category}
 
@@ -85,9 +94,13 @@ recommended but not mandatory. Without a way to send this classification,
 systems may drop or downgrade recommendations that are valid but look
 "optional".
 
-- The category is assigned by the Guidance Source and passed on by the
-  engine unchanged. The interface does not interpret it or attach workflow to
-  it.
+<!-- changed v0.6.0 feedback: The category now reflects the Guidance Source's intent rather than being passed on unchanged, since turning guidance into rules can need interpretation. From comments on recommendation category. -->
+
+- The category reflects the Guidance Source's intent, as its experts define
+  it; it is not a determination made by the engine. Turning guidance into
+  rules may need some interpretation, so the category cannot always be passed
+  on exactly as published. The interface does not interpret it or attach
+  workflow to it.
 - It is optional. Without it, the timing, validity, and status of a
   recommendation mean the same.
 - It is distinct from forecast status (when), forecast reason (why for this
@@ -124,8 +137,6 @@ be useful together. Here the recommendation category is what tells the two
 apart, which strains the point above that category is optional
 ([OQ-21](90-working-decisions.md#oq-21)).
 
-<!-- changed v0.5.0 feedback: New example. From HLN Consulting's ICE working model: RSV for an adult aged 50 to 74 with chronic heart disease, returned as a risk-based and a routine recommendation. -->
-
 The ICE working model gives a second example. For an unvaccinated patient
 aged 50 to 74 with chronic heart disease, the engine would return two RSV
 recommendations: a risk-based one, recommended now, naming the condition that
@@ -135,13 +146,17 @@ high-risk reason. The model lists support for several recommendations for
 one target disease, each with its own category or immunization pathway, as
 an output need.
 
+<!-- changed v0.6.0 feedback: Added the two ways several recommendations can relate: both apply, or alternative pathways. From comments on this section. -->
+
 In both cases, a requesting system that expects one recommendation per target
 disease may show only one, or treat them as conflicting. The response needs to
-make clear how the recommendations relate to each other.
+make clear how the recommendations relate to each other. They can relate in
+two ways. Both may apply, as with the early and routine MMR recommendations
+for an infant at risk. Or they may be alternative pathways, of which the
+patient follows one, as with the risk-based and routine RSV recommendations
+for an adult.
 
 <!-- CONFIRM: Raised in community comments, November 2026; not yet discussed by the group. Confirm that MenB and COVID-19 are the right examples to name. -->
-
-<!-- changed v0.5.0 feedback: New section. From HLN Consulting's ICE working model (December 2026): five clinical determinations, the output they need, and an example of each. -->
 
 ## How Contextual Conditions affect a result {#condition-effects}
 
@@ -165,6 +180,16 @@ The requesting system asserts the condition
 concludes from it by applying the Knowledge Base. Whether a response should
 carry the determination, and from what code set, is open
 ([OQ-27](90-working-decisions.md#oq-27)).
+
+<!-- changed v0.6.0 feedback: New paragraph: most often a submitted condition has no effect on a given target disease. From comments on this section. -->
+
+Often a submitted condition has no effect on a given target disease. This is
+probably the most common case: a condition that matters for one target
+disease is irrelevant to most others. The recommendation for that target
+disease is then the same as it would be without the condition, and carries
+no determination. A condition can therefore change the result for one target
+disease and have no effect on another, which a support report for the whole
+response does not show ([OQ-24](90-working-decisions.md#oq-24)).
 
 <!-- anchor: condition-effects-output -->
 
@@ -200,6 +225,40 @@ clinical guidance.
 
 How this output can be represented in FHIR is in
 [Representing condition effects](04-fhir-and-testing.md#condition-effects-fhir).
+
+<!-- anchor: condition-effects-dates -->
+
+<!-- changed v0.6.0 feedback: New paragraph and WD-25: either the earliest date the Knowledge Base allows or the assessment date is acceptable, and a past date should not be over-interpreted. From comments on forecast dates. -->
+
+**Forecast dates.** A condition is asserted as applying when the request is
+made; the request does not say when it began
+([WD-2](90-working-decisions.md#wd-2)). For a recommendation, including one
+a condition leads to, the earliest and recommended dates may be the first
+dates the Knowledge Base allows, which can be in the past, or the assessment
+date. For a 70-year-old with an indication for risk-based RSV vaccination,
+that is either the patient's 50th birthday or the assessment date. Either
+way, the patient is due now. The working position is that both are
+acceptable, and that a requesting system should not read a past date as
+evidence that the patient could or should have been vaccinated then
+([WD-25](90-working-decisions.md#wd-25)). A comment suggested always using
+the assessment date for a risk-based recommendation, so that a response does
+not imply the condition applied in the past.
+
+<!-- anchor: condition-effects-evaluation -->
+
+<!-- changed v0.6.0 feedback: New paragraph and WD-26: dose evaluation says whether a dose counts toward the current recommendation, not whether it was given correctly. From comments on dose evaluation. -->
+
+**Dose evaluation.** Conditions can also affect whether a past dose counts.
+Evaluation in this interface says whether a dose counts toward the current
+recommendation, given what the request contains. It does not judge whether
+the dose was given correctly at the time
+([WD-26](90-working-decisions.md#wd-26)). That would need to know which
+conditions applied when each dose was given, and a request says only which
+apply now. For example, an MMR dose given ten days before the first birthday
+during a measles outbreak is evaluated against the conditions sent with the
+request. If the outbreak condition no longer applies, the dose may not count
+toward the routine series. Sending conditions that applied in the past would
+solve this, but is too complex a requirement for this interface.
 
 ## Series, season, and doses remaining {#series-and-season}
 
@@ -253,8 +312,6 @@ the expected format of the support report
 is used or influences a forecast, it might also be returned with the
 recommendation for that target disease, not only in the support report
 ([OQ-24](90-working-decisions.md#oq-24)).
-
-<!-- changed v0.5.0 feedback: New paragraph. From HLN Consulting's ICE working model, which proposes returning the contributing conditions with each recommendation. -->
 
 The ICE working model proposes exactly that: each recommendation names the
 conditions that contributed to it and the clinical determination they led to

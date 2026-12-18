@@ -24,7 +24,6 @@ Each term is defined once here and linked from elsewhere. Terms owned by
 definitions rather than repeating them.
 
 <!-- row-anchors -->
-<!-- changed v0.5.0 feedback rows=T-14,T-15,T-18: T-14 links CDS Schedule Source for Guidance Source codes. T-15 adds the codes a Knowledge Base understands. New T-18, Clinical determination, from HLN Consulting's ICE working model. -->
 
 | ID | Term | Working definition |
 |---|---|---|
@@ -53,8 +52,6 @@ definitions rather than repeating them.
 
 <!-- anchor: requester-responsibility -->
 
-<!-- changed v0.5.0 feedback: Added that the requesting system sends information in the codes the selected Knowledge Base understands. From comments on Knowledge Bases. -->
-
 **The requesting system** supplies the best patient information it has:
 demographics, immunization history, and any known Contextual Conditions. It
 sends them in the codes the selected Knowledge Base understands, such as CVX
@@ -64,8 +61,6 @@ gathered. It is responsible for reading the
 support report and accounting for anything the engine did not consider.
 
 <!-- anchor: engine-responsibility -->
-
-<!-- changed v0.5.0 feedback: Added that the engine must be able to run the Knowledge Base it applies. From comments on Knowledge Bases. -->
 
 **The CDS engine** must be able to run the Knowledge Base it applies, and
 produces results only from the request. It does not
@@ -96,7 +91,6 @@ description, are written to be shown to clinicians.
 ## Response {#response}
 
 <!-- row-anchors -->
-<!-- changed v0.5.0 feedback rows=RES-8: New proposed output from HLN Consulting's ICE working model: the conditions that affected each recommendation and what they led to. -->
 
 | ID | Output | Purpose |
 |---|---|---|
@@ -141,6 +135,8 @@ flowchart TB
 
 *Figure 2. Topic 7 owns the concept. This topic owns how it is exchanged and how support is reported.*
 
+<!-- changed v0.6.0 feedback: Added that support for a condition can be partial, by target disease or by use. From comments on Contextual Conditions. -->
+
 1. **How conditions travel.** Each asserted condition is sent as a coded fact
    with a value. The condition is identified by its Guidance Source's code
    system. Only asserted conditions are sent. The FHIR representation is in
@@ -153,6 +149,12 @@ flowchart TB
    the engine could not act on it and the requesting system must consider it
    another way. These states are defined in topic 7's
    [distinct input states](https://immregistries.github.io/contextual-conditions/latest/#distinct-input-states).
+   Support can also be partial. A Knowledge Base may use a condition for
+   some target diseases but not others, for example hepatitis B but not
+   varicella, or for some uses but not others, for example as a
+   contraindication but not as an indication for risk-based vaccination. How
+   partial support is declared and reported is open
+   ([OQ-31](90-working-decisions.md#oq-31)).
 
 <!-- anchor: suggested-context -->
 

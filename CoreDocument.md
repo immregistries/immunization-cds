@@ -16,7 +16,7 @@ The authoritative source is in content/. Regenerate this reading copy with:
 
 # Executive Summary
 
-> **Version 0.5.0: working preview for community reaction.**
+> **Version 0.6.0: working preview for community reaction.**
 >
 > This is a working draft, not a standard, approved specification, ballot
 > artifact, or clinical guidance. It gathers in one place what the Immunization
@@ -49,37 +49,35 @@ the subject of [topic 7](https://informatics.immregistries.org/hub/es/topic/7):
 neutral, coded facts about a patient's circumstances that the requesting system
 supplies and the engine may use.
 
-> **Changed in v0.5.0, feedback wanted:** New paragraph. From HLN Consulting's ICE working model: reporting how Contextual Conditions affected a result. From comments on Knowledge Bases: both sides' responsibilities.
-
 Each response names the Knowledge Base the engine applied and reports which
-submitted conditions it used. Version 0.5.0 adds a proposal from the team
-behind the ICE engine for reporting how conditions changed a result, such as a
-contraindication or a risk-based indication. It also adds the working position
-that a Knowledge Base sets what both sides must support: the engine must be
-able to run it, and the requesting system must send what it understands.
+submitted conditions it used. A proposal from the team behind the ICE engine
+covers reporting how conditions changed a result, such as a contraindication
+or a risk-based indication. A Knowledge Base sets what both sides must
+support: the engine must be able to run it, and the requesting system must
+send what it understands. Version 0.6.0 adds that dose evaluation says whether
+a dose counts toward the current recommendation, not whether it was given
+correctly, and that a past forecast date is not evidence of when a patient
+could have been vaccinated.
 
 ---
 
-# What changed in v0.5.0
+# What changed in v0.6.0
 
-- [Executive Summary](#executive-summary): New paragraph. From HLN Consulting's ICE working model: reporting how Contextual Conditions affected a result. From comments on Knowledge Bases: both sides' responsibilities. *(feedback wanted)*
-- [In scope](#in-scope): Added the fifth item, how a result reports the conditions that affected it. From HLN Consulting's ICE working model. *(feedback wanted)*
-- [Terms](#terms): T-14 links CDS Schedule Source for Guidance Source codes. T-15 adds the codes a Knowledge Base understands. New T-18, Clinical determination, from HLN Consulting's ICE working model. *(feedback wanted)*
-- [Responsibilities](#responsibilities): Added that the requesting system sends information in the codes the selected Knowledge Base understands. From comments on Knowledge Bases. *(feedback wanted)*
-- [Responsibilities](#responsibilities): Added that the engine must be able to run the Knowledge Base it applies. From comments on Knowledge Bases. *(feedback wanted)*
-- [Response](#response): New proposed output from HLN Consulting's ICE working model: the conditions that affected each recommendation and what they led to. *(feedback wanted)*
-- [Knowledge Bases](#knowledge-bases): Added a pointer to CDS Schedule Source, which proposes codes for identifying Guidance Sources. From comments on Terms. *(feedback wanted)*
-- [What a Knowledge Base is](#what-a-knowledge-base-is): New first item: selecting a Knowledge Base also selects the codes it understands for vaccines and Contextual Conditions. From comments on Knowledge Bases. *(feedback wanted)*
-- [Knowledge Base requirements](#knowledge-base-requirements): Added that a Knowledge Base's description and requirements place responsibilities on both the engine and the requesting system. From comments on Knowledge Bases. *(feedback wanted)*
-- [Capability discovery](#capability-discovery): Code sets are now described for each Knowledge Base, so a requesting system knows what to send. From comments on Knowledge Bases. *(feedback wanted)*
-- [Forecast status and reason](#forecast-status-and-reason): New paragraph. From HLN Consulting's ICE working model: reasons and elements for contraindications, and a risk-based recommendation in place of Conditional. *(feedback wanted)*
-- [More than one recommendation for a target disease](#more-than-one-recommendation-for-a-target-disease): New example. From HLN Consulting's ICE working model: RSV for an adult aged 50 to 74 with chronic heart disease, returned as a risk-based and a routine recommendation. *(feedback wanted)*
-- [How Contextual Conditions affect a result](#how-contextual-conditions-affect-a-result): New section. From HLN Consulting's ICE working model (December 2026): five clinical determinations, the output they need, and an example of each. *(feedback wanted)*
-- [Support report and messages](#support-report-and-messages): New paragraph. From HLN Consulting's ICE working model, which proposes returning the contributing conditions with each recommendation. *(feedback wanted)*
-- [Representing condition effects](#representing-condition-effects): New section. Questions from HLN Consulting's ICE working model on representing its proposed output in FHIR, with candidate elements to discuss. *(feedback wanted)*
-- [Discussion examples](#discussion-examples): Added five examples from HLN Consulting's ICE working model, one per clinical determination, replacing the general contraindication example. *(feedback wanted)*
-- [Working decisions](#working-decisions): New WD-24, from comments on Knowledge Bases: a Knowledge Base sets what both the engine and the requesting system must support. *(feedback wanted)*
-- [Open questions](#open-questions): HLN's ICE working model: OQ-9, 12, 14, 21, 24 updated; new OQ-27 to OQ-29. Comments on Knowledge Bases: OQ-6 and OQ-19 updated; new OQ-30. *(feedback wanted)*
+- [Out of scope](#out-of-scope): Added an item: judging whether past doses were given correctly. From comments on dose evaluation. *(feedback wanted)*
+- [Contextual Conditions in the request](#contextual-conditions-in-the-request): Added that support for a condition can be partial, by target disease or by use. From comments on Contextual Conditions. *(feedback wanted)*
+- [Guidance and its implementation are not traced](#guidance-and-its-implementation-are-not-traced): New section explaining how OQ-22 was resolved: a Knowledge Base is the final configured version, and intermediate stages are not represented. From comments on OQ-22. *(feedback wanted)*
+- [Knowledge Base requirements](#knowledge-base-requirements): Reworded to explain the mechanism: discovery lists Knowledge Bases and lets a system retrieve details about each, some standardized and some specific to the engine. From comments on Knowledge Base requirements. *(feedback wanted)*
+- [Capability discovery](#capability-discovery): Historical vaccine codes are no longer called "not a valid vaccine"; Contextual Conditions can be described as supported for some target diseases or uses. From comments on capability discovery. *(feedback wanted)*
+- [Tiers of standardization](#tiers-of-standardization): New paragraph: the interface defines how elements are sent; which ones to implement is the implementer's decision. From comments on OQ-29. *(feedback wanted)*
+- [Forecast status and reason](#forecast-status-and-reason): Added that Conditional remains relevant when no patient-specific conditions are reported. From comments on forecast status. *(feedback wanted)*
+- [Recommendation category](#recommendation-category): The category now reflects the Guidance Source's intent rather than being passed on unchanged, since turning guidance into rules can need interpretation. From comments on recommendation category. *(feedback wanted)*
+- [More than one recommendation for a target disease](#more-than-one-recommendation-for-a-target-disease): Added the two ways several recommendations can relate: both apply, or alternative pathways. From comments on this section. *(feedback wanted)*
+- [How Contextual Conditions affect a result](#how-contextual-conditions-affect-a-result): New paragraph: most often a submitted condition has no effect on a given target disease. From comments on this section. *(feedback wanted)*
+- [How Contextual Conditions affect a result](#how-contextual-conditions-affect-a-result): New paragraph and WD-25: either the earliest date the Knowledge Base allows or the assessment date is acceptable, and a past date should not be over-interpreted. From comments on forecast dates. *(feedback wanted)*
+- [How Contextual Conditions affect a result](#how-contextual-conditions-affect-a-result): New paragraph and WD-26: dose evaluation says whether a dose counts toward the current recommendation, not whether it was given correctly. From comments on dose evaluation. *(feedback wanted)*
+- [Working decisions](#working-decisions): New WD-25 (forecast dates are not over-interpreted) and WD-26 (evaluation counts doses toward current recommendations, not past practice). From web guide comments. *(feedback wanted)*
+- [Open questions](#open-questions): OQ-14 and OQ-28 split, adding OQ-32 and OQ-33; OQ-16, OQ-24, OQ-29 reworded to the group's question; OQ-17 linked; OQ-27 notes ICE; new OQ-31. From web guide comments. *(feedback wanted)*
+- [Resolved questions](#resolved-questions): Resolved questions moved here from Open questions, keeping their IDs. From web guide comments. *(feedback wanted)*
 
 ---
 
@@ -89,8 +87,6 @@ This Topic Reference defines one common service interface between systems that
 request immunization decision support and the engines that provide it.
 
 ## In scope {#in-scope}
-
-> **Changed in v0.5.0, feedback wanted:** Added the fifth item, how a result reports the conditions that affected it. From HLN Consulting's ICE working model.
 
 - The stateless request and response between a requesting system and a CDS
   engine: assessment date, patient, immunization history, and Contextual
@@ -112,6 +108,8 @@ request immunization decision support and the engines that provide it.
 
 ## Out of scope {#out-of-scope}
 
+> **Changed in v0.6.0, feedback wanted:** Added an item: judging whether past doses were given correctly. From comments on dose evaluation.
+
 <!-- CONFIRM: Items marked "(not covered by any current topic)" were added
 to meet the new Scope rule; confirm that no InteropHub topic covers each. -->
 
@@ -131,6 +129,11 @@ to meet the new Scope rule; confirm that no InteropHub topic covers each. -->
   Hooks (see [Related work](content/00-background.md#related-work)).
 - Persisting patient data in the engine between requests (not covered by any
   current topic).
+- Judging whether past doses were given correctly. Dose evaluation says
+  whether a dose counts toward the current recommendation; judging past
+  practice would need to know which conditions applied when each dose was
+  given (not covered by any current topic; see
+  [WD-26](content/90-working-decisions.md#wd-26)).
 - Who may send or receive this information, and how it is used, disclosed, or
   protected (not covered by any current topic).
 
@@ -222,8 +225,6 @@ Each term is defined once here and linked from elsewhere. Terms owned by
 [topic 7](https://informatics.immregistries.org/hub/es/topic/7) link to its
 definitions rather than repeating them.
 
-> **Changed in v0.5.0 (T-14, T-15, T-18), feedback wanted:** T-14 links CDS Schedule Source for Guidance Source codes. T-15 adds the codes a Knowledge Base understands. New T-18, Clinical determination, from HLN Consulting's ICE working model.
-
 | ID | Term | Working definition |
 |---|---|---|
 | T-1 | **Requesting system** | The system that assembles the patient information and asks for evaluations and recommendations: an IIS, EHR, pharmacy system, public health application, CDS Hooks service, or testing platform. |
@@ -249,8 +250,6 @@ definitions rather than repeating them.
 
 ## Responsibilities {#responsibilities}
 
-> **Changed in v0.5.0, feedback wanted:** Added that the requesting system sends information in the codes the selected Knowledge Base understands. From comments on Knowledge Bases.
-
 **The requesting system** supplies the best patient information it has:
 demographics, immunization history, and any known Contextual Conditions. It
 sends them in the codes the selected Knowledge Base understands, such as CVX
@@ -258,8 +257,6 @@ for vaccines where the Knowledge Base uses CVX
 ([WD-24](content/90-working-decisions.md#wd-24)). It decides how that information is
 gathered. It is responsible for reading the
 support report and accounting for anything the engine did not consider.
-
-> **Changed in v0.5.0, feedback wanted:** Added that the engine must be able to run the Knowledge Base it applies. From comments on Knowledge Bases.
 
 **The CDS engine** must be able to run the Knowledge Base it applies, and
 produces results only from the request. It does not
@@ -284,8 +281,6 @@ description, are written to be shown to clinicians.
 | REQ-5 | Knowledge Base and version | Selects one Knowledge Base the engine offers, and optionally its version | Optional. Without it, the engine's default Knowledge Base; without a version, that Knowledge Base's default version, usually the latest ([WD-22](content/90-working-decisions.md#wd-22)) |
 
 ## Response {#response}
-
-> **Changed in v0.5.0 (RES-8), feedback wanted:** New proposed output from HLN Consulting's ICE working model: the conditions that affected each recommendation and what they led to.
 
 | ID | Output | Purpose |
 |---|---|---|
@@ -328,6 +323,8 @@ flowchart TB
 
 *Figure 2. Topic 7 owns the concept. This topic owns how it is exchanged and how support is reported.*
 
+> **Changed in v0.6.0, feedback wanted:** Added that support for a condition can be partial, by target disease or by use. From comments on Contextual Conditions.
+
 1. **How conditions travel.** Each asserted condition is sent as a coded fact
    with a value. The condition is identified by its Guidance Source's code
    system. Only asserted conditions are sent. The FHIR representation is in
@@ -340,6 +337,12 @@ flowchart TB
    the engine could not act on it and the requesting system must consider it
    another way. These states are defined in topic 7's
    [distinct input states](https://immregistries.github.io/contextual-conditions/latest/#distinct-input-states).
+   Support can also be partial. A Knowledge Base may use a condition for
+   some target diseases but not others, for example hepatitis B but not
+   varicella, or for some uses but not others, for example as a
+   contraindication but not as an indication for risk-based vaccination. How
+   partial support is declared and reported is open
+   ([OQ-31](content/90-working-decisions.md#oq-31)).
 
 An engine may also return **additional context suggested**: conditions it
 could use if they were supplied. A broad condition such as "planning
@@ -417,8 +420,6 @@ terminology steward, defined by
 together with how these three replace the four roles of earlier sources
 ([WD-11](content/90-working-decisions.md#wd-11)).
 
-> **Changed in v0.5.0, feedback wanted:** Added a pointer to CDS Schedule Source, which proposes codes for identifying Guidance Sources. From comments on Terms.
-
 Where the Guidance Source is recorded is under discussion
 ([OQ-6](content/90-working-decisions.md#oq-6)). If it is recorded as a code, the
 codes would come from
@@ -450,8 +451,6 @@ structured, or how an engine turns a Guidance Source's guidance into results
 ([WD-21](content/90-working-decisions.md#wd-21)). It says only that Knowledge Bases
 exist, that each is named and versioned, and that a request can select one.
 
-> **Changed in v0.5.0, feedback wanted:** New first item: selecting a Knowledge Base also selects the codes it understands for vaccines and Contextual Conditions. From comments on Knowledge Bases.
-
 - **Its own codes.** A Knowledge Base understands vaccines and Contextual
   Conditions through particular code systems, such as CVX for vaccines and a
   Guidance Source's code system for conditions, and uses particular
@@ -470,6 +469,24 @@ exist, that each is named and versioned, and that a request can select one.
   for example in system documentation. An engine may also publish more
   detailed information about its Knowledge Bases, including through this
   interface; nothing here prevents it.
+
+> **Changed in v0.6.0, feedback wanted:** New section explaining how OQ-22 was resolved: a Knowledge Base is the final configured version, and intermediate stages are not represented. From comments on OQ-22.
+
+### Guidance and its implementation are not traced {#knowledge-base-not-traced}
+
+A Knowledge Base is the final version that runs in the engine, with any
+local configuration already included. The interface does not represent the
+stages it passed through, such as a published starting point and the local
+changes made to it. A response therefore cannot say that a Knowledge Base was
+modified locally: there is no intermediate version to compare it with
+([OQ-22](content/90-working-decisions.md#oq-22), resolved by
+[WD-21](content/90-working-decisions.md#wd-21)).
+
+Tracing how a Guidance Source's recommendations become the rules an engine
+actually runs is important, but this interface does not standardize it. It
+depends on how guidance is published and how Knowledge Bases are put
+together, and this interface standardizes neither. An engine documents its
+Knowledge Bases by other means, and may publish more.
 
 ### Selecting a Knowledge Base {#knowledge-base-selection}
 
@@ -498,8 +515,6 @@ version used is not the latest, are open
 signed or attested is also open
 ([OQ-26](content/90-working-decisions.md#oq-26)).
 
-> **Changed in v0.5.0, feedback wanted:** Added that a Knowledge Base's description and requirements place responsibilities on both the engine and the requesting system. From comments on Knowledge Bases.
-
 ### Knowledge Base requirements {#knowledge-base-requirements}
 
 Community comments proposed that a Knowledge Base declare named requirements
@@ -507,12 +522,22 @@ an engine must meet to run it, for example `AGE_BASED_1_0_0`,
 `RISK_BASED_1_0_0`, or `INTERNATIONAL_CODES_1_0_1`. An engine checks them to
 decide whether it can support that Knowledge Base.
 
-This interface would provide the mechanism: a place for a Knowledge Base to
-state its requirements, and for an engine to say, through
-[capability discovery](#capability-discovery), which ones it meets
-([WD-23](content/90-working-decisions.md#wd-23)). It would not define the
-requirements themselves. They would be defined and published separately, for
-example by a Guidance Source or a national effort.
+> **Changed in v0.6.0, feedback wanted:** Reworded to explain the mechanism: discovery lists Knowledge Bases and lets a system retrieve details about each, some standardized and some specific to the engine. From comments on Knowledge Base requirements.
+
+This interface would provide the mechanism, not the requirements. Through
+[capability discovery](#capability-discovery), a requesting system could
+list the Knowledge Bases an engine offers and then retrieve details about
+each one, including the requirements it states and which of them the engine
+meets ([WD-23](content/90-working-decisions.md#wd-23)). The requirements themselves
+would be defined and published separately, for example by a Guidance Source
+or a national effort.
+
+Some of those details would be standardized, such as how Knowledge Bases are
+listed and identified. Others would depend on the engine and on what its
+authors choose to expose. For example, an engine whose Knowledge Base is
+built from CDSi could offer the CDSi XML files it runs on. The mechanism has
+not been designed yet ([OQ-8](content/90-working-decisions.md#oq-8),
+[OQ-30](content/90-working-decisions.md#oq-30)).
 
 Requirements are closely tied to declaring support for specific Contextual
 Conditions and vaccine codes ([OQ-19](content/90-working-decisions.md#oq-19)). The
@@ -572,7 +597,7 @@ before any patient data is sent. Keeping them apart stops the forecast response
 from becoming overloaded
 ([WD-6](content/90-working-decisions.md#wd-6)).
 
-> **Changed in v0.5.0, feedback wanted:** Code sets are now described for each Knowledge Base, so a requesting system knows what to send. From comments on Knowledge Bases.
+> **Changed in v0.6.0, feedback wanted:** Historical vaccine codes are no longer called "not a valid vaccine"; Contextual Conditions can be described as supported for some target diseases or uses. From comments on capability discovery.
 
 Discovery may describe:
 
@@ -588,13 +613,15 @@ Discovery may describe:
   ([WD-24](content/90-working-decisions.md#wd-24));
 - the target diseases each Knowledge Base forecasts, and the vaccines that
   count toward each;
-- vaccine codes recognized, with a status for each: recognized but not a valid
-  vaccine (such as a historical code), recognized but not evaluated, or
-  evaluated and used in recommendations;
+- vaccine codes recognized, with a status for each: recognized as a
+  historical code, recognized but not evaluated, or evaluated and used in
+  recommendations;
 - concepts the engine does not handle at all, such as an engine that does not
   forecast rabies vaccine;
 - Contextual Conditions recognized, with a status for each: ignored, used only
-  to suggest missing context, or affecting results; and
+  to suggest missing context, or affecting results, and for a condition that
+  affects results, which target diseases and uses (such as contraindication
+  or indication) it affects ([OQ-31](content/90-working-decisions.md#oq-31)); and
 - any `Questionnaire` resources the engine publishes for collecting
   conditions.
 
@@ -624,6 +651,12 @@ suggests two tiers:
 | Published by the Guidance Source or engine | Forecast reason, series, season, recommendation category, dose number | Codes defined by the Guidance Source or engine and published so they can be looked up. FHIR allows a standard code and a local code side by side in one element |
 
 <!-- CONFIRM: The tier assignment of each element is a working proposal from the 17 September 2026 meeting. -->
+
+> **Changed in v0.6.0, feedback wanted:** New paragraph: the interface defines how elements are sent; which ones to implement is the implementer's decision. From comments on OQ-29.
+
+Much of what this chapter describes is optional or recommended rather than
+required. The interface defines how an element is represented if it is
+sent; which elements to implement is each implementer's decision.
 
 ## Organized by target disease {#target-disease}
 
@@ -661,7 +694,7 @@ Points from discussion so far:
   date, with a risk-based recommendation category where relevant.
 - **Not available** has been used to mean the engine does not forecast this
   target disease at all. That is arguably a capability, not a patient status
-  ([OQ-14](content/90-working-decisions.md#oq-14)).
+  ([OQ-32](content/90-working-decisions.md#oq-32)).
 - A contraindication should be traceable to its reason, for example
   "contraindicated", with the reason "allergy to neomycin".
 - Long-standing reason code sets exist. Mapping them is a wider conversation.
@@ -670,7 +703,7 @@ Points from discussion so far:
 - There is concern about mixing the strength of a recommendation with what is
   recommended.
 
-> **Changed in v0.5.0, feedback wanted:** New paragraph. From HLN Consulting's ICE working model: reasons and elements for contraindications, and a risk-based recommendation in place of Conditional.
+> **Changed in v0.6.0, feedback wanted:** Added that Conditional remains relevant when no patient-specific conditions are reported. From comments on forecast status.
 
 A working model from the team behind the ICE engine (see
 [How Contextual Conditions affect a result](#condition-effects)) proposes
@@ -679,8 +712,11 @@ indicated*, and *risk indication*, with the contraindicated antigens or
 vaccine products listed in their own elements. That would make a
 contraindication traceable to what it applies to. For a risk-based
 indication, the model replaces today's **Conditional** status with a separate
-recommendation in the risk-based category, which bears on whether Conditional
-is needed as a status at all ([OQ-14](content/90-working-decisions.md#oq-14)).
+recommendation in the risk-based category. When conditions are reported,
+an engine can return such more precise recommendations. When no
+patient-specific conditions are reported, Conditional remains relevant: it
+tells the user that the patient's circumstances may change the
+recommendation ([OQ-14](content/90-working-decisions.md#oq-14)).
 
 ## Recommendation category {#recommendation-category}
 
@@ -690,9 +726,13 @@ recommended but not mandatory. Without a way to send this classification,
 systems may drop or downgrade recommendations that are valid but look
 "optional".
 
-- The category is assigned by the Guidance Source and passed on by the
-  engine unchanged. The interface does not interpret it or attach workflow to
-  it.
+> **Changed in v0.6.0, feedback wanted:** The category now reflects the Guidance Source's intent rather than being passed on unchanged, since turning guidance into rules can need interpretation. From comments on recommendation category.
+
+- The category reflects the Guidance Source's intent, as its experts define
+  it; it is not a determination made by the engine. Turning guidance into
+  rules may need some interpretation, so the category cannot always be passed
+  on exactly as published. The interface does not interpret it or attach
+  workflow to it.
 - It is optional. Without it, the timing, validity, and status of a
   recommendation mean the same.
 - It is distinct from forecast status (when), forecast reason (why for this
@@ -729,8 +769,6 @@ be useful together. Here the recommendation category is what tells the two
 apart, which strains the point above that category is optional
 ([OQ-21](content/90-working-decisions.md#oq-21)).
 
-> **Changed in v0.5.0, feedback wanted:** New example. From HLN Consulting's ICE working model: RSV for an adult aged 50 to 74 with chronic heart disease, returned as a risk-based and a routine recommendation.
-
 The ICE working model gives a second example. For an unvaccinated patient
 aged 50 to 74 with chronic heart disease, the engine would return two RSV
 recommendations: a risk-based one, recommended now, naming the condition that
@@ -740,13 +778,17 @@ high-risk reason. The model lists support for several recommendations for
 one target disease, each with its own category or immunization pathway, as
 an output need.
 
+> **Changed in v0.6.0, feedback wanted:** Added the two ways several recommendations can relate: both apply, or alternative pathways. From comments on this section.
+
 In both cases, a requesting system that expects one recommendation per target
 disease may show only one, or treat them as conflicting. The response needs to
-make clear how the recommendations relate to each other.
+make clear how the recommendations relate to each other. They can relate in
+two ways. Both may apply, as with the early and routine MMR recommendations
+for an infant at risk. Or they may be alternative pathways, of which the
+patient follows one, as with the risk-based and routine RSV recommendations
+for an adult.
 
 <!-- CONFIRM: Raised in community comments, November 2026; not yet discussed by the group. Confirm that MenB and COVID-19 are the right examples to name. -->
-
-> **Changed in v0.5.0, feedback wanted:** New section. From HLN Consulting's ICE working model (December 2026): five clinical determinations, the output they need, and an example of each.
 
 ## How Contextual Conditions affect a result {#condition-effects}
 
@@ -770,6 +812,16 @@ The requesting system asserts the condition
 concludes from it by applying the Knowledge Base. Whether a response should
 carry the determination, and from what code set, is open
 ([OQ-27](content/90-working-decisions.md#oq-27)).
+
+> **Changed in v0.6.0, feedback wanted:** New paragraph: most often a submitted condition has no effect on a given target disease. From comments on this section.
+
+Often a submitted condition has no effect on a given target disease. This is
+probably the most common case: a condition that matters for one target
+disease is irrelevant to most others. The recommendation for that target
+disease is then the same as it would be without the condition, and carries
+no determination. A condition can therefore change the result for one target
+disease and have no effect on another, which a support report for the whole
+response does not show ([OQ-24](content/90-working-decisions.md#oq-24)).
 
 **Output the model proposes.** Beyond status and reason, a recommendation
 would carry:
@@ -801,6 +853,36 @@ clinical guidance.
 
 How this output can be represented in FHIR is in
 [Representing condition effects](content/04-fhir-and-testing.md#condition-effects-fhir).
+
+> **Changed in v0.6.0, feedback wanted:** New paragraph and WD-25: either the earliest date the Knowledge Base allows or the assessment date is acceptable, and a past date should not be over-interpreted. From comments on forecast dates.
+
+**Forecast dates.** A condition is asserted as applying when the request is
+made; the request does not say when it began
+([WD-2](content/90-working-decisions.md#wd-2)). For a recommendation, including one
+a condition leads to, the earliest and recommended dates may be the first
+dates the Knowledge Base allows, which can be in the past, or the assessment
+date. For a 70-year-old with an indication for risk-based RSV vaccination,
+that is either the patient's 50th birthday or the assessment date. Either
+way, the patient is due now. The working position is that both are
+acceptable, and that a requesting system should not read a past date as
+evidence that the patient could or should have been vaccinated then
+([WD-25](content/90-working-decisions.md#wd-25)). A comment suggested always using
+the assessment date for a risk-based recommendation, so that a response does
+not imply the condition applied in the past.
+
+> **Changed in v0.6.0, feedback wanted:** New paragraph and WD-26: dose evaluation says whether a dose counts toward the current recommendation, not whether it was given correctly. From comments on dose evaluation.
+
+**Dose evaluation.** Conditions can also affect whether a past dose counts.
+Evaluation in this interface says whether a dose counts toward the current
+recommendation, given what the request contains. It does not judge whether
+the dose was given correctly at the time
+([WD-26](content/90-working-decisions.md#wd-26)). That would need to know which
+conditions applied when each dose was given, and a request says only which
+apply now. For example, an MMR dose given ten days before the first birthday
+during a measles outbreak is evaluated against the conditions sent with the
+request. If the outbreak condition no longer applies, the dose may not count
+toward the routine series. Sending conditions that applied in the past would
+solve this, but is too complex a requirement for this interface.
 
 ## Series, season, and doses remaining {#series-and-season}
 
@@ -848,8 +930,6 @@ the expected format of the support report
 is used or influences a forecast, it might also be returned with the
 recommendation for that target disease, not only in the support report
 ([OQ-24](content/90-working-decisions.md#oq-24)).
-
-> **Changed in v0.5.0, feedback wanted:** New paragraph. From HLN Consulting's ICE working model, which proposes returning the contributing conditions with each recommendation.
 
 The ICE working model proposes exactly that: each recommendation names the
 conditions that contributed to it and the clinical determination they led to
@@ -926,8 +1006,6 @@ decide whether to stay conformant with the current incubator or build to where
 the change requests are heading. At least one implementer prefers to build as
 close to the expected final form as possible, so as not to split its interface
 twice ([OQ-16](content/90-working-decisions.md#oq-16)).
-
-> **Changed in v0.5.0, feedback wanted:** New section. Questions from HLN Consulting's ICE working model on representing its proposed output in FHIR, with candidate elements to discuss.
 
 ## Representing condition effects {#condition-effects-fhir}
 
@@ -1011,8 +1089,6 @@ structure ([OQ-17](content/90-working-decisions.md#oq-17)).
 
 These scenarios test the design. They are not clinical guidance.
 
-> **Changed in v0.5.0, feedback wanted:** Added five examples from HLN Consulting's ICE working model, one per clinical determination, replacing the general contraindication example.
-
 | Scenario | What the response must show |
 |---|---|
 | Baseline: date of birth and history, no conditions | Results from the default Knowledge Base. Conditions that were not sent are unknown, not No |
@@ -1041,12 +1117,12 @@ results, recommendation categories, and guidance that differs by jurisdiction.
 
 A working decision is the current position for discussion, not a final or
 approved decision. Each one records where it came from, so it can be
-revisited. IDs are kept stable. A resolved question stays listed with what
-resolved it.
+revisited. IDs are kept stable. A resolved question moves to
+[Resolved questions](#resolved-questions), keeping its ID and what resolved it.
 
 ## Working decisions {#decisions}
 
-> **Changed in v0.5.0 (WD-24), feedback wanted:** New WD-24, from comments on Knowledge Bases: a Knowledge Base sets what both the engine and the requesting system must support.
+> **Changed in v0.6.0 (WD-25, WD-26), feedback wanted:** New WD-25 (forecast dates are not over-interpreted) and WD-26 (evaluation counts doses toward current recommendations, not past practice). From web guide comments.
 
 | ID | Working decision | Basis |
 |---|------------------|---------|
@@ -1074,43 +1150,59 @@ resolved it.
 | WD-22 | A request may name a Knowledge Base and a version. Without a Knowledge Base, the engine applies its default; without a version, that Knowledge Base's default version, usually the latest. Engines may offer several Knowledge Bases and versions but are not required to, and requesting systems need not know them all. | Meeting of 12 November 2026; current engine practice; project direction, December 2026 |
 | WD-23 | The interface may give a Knowledge Base a way to state named requirements an engine must meet, and an engine a way to say which it meets. It does not define the requirements; they are defined and published separately, for example by a Guidance Source. | Community comments on OQ-5, November 2026; project direction, December 2026 |
 | WD-24 | Selecting a Knowledge Base sets responsibilities on both sides. An engine can report and describe each Knowledge Base it offers and what it supports, including the code systems it uses for vaccines and Contextual Conditions. The engine must meet the Knowledge Base's requirements; the requesting system must send what the Knowledge Base understands, for example CVX codes where it uses CVX. How this is described is open (OQ-30). | Web guide comments on Knowledge Bases, December 2026; project direction, December 2026 |
+| WD-25 | A recommendation's earliest and recommended dates may be the first dates the Knowledge Base allows, which can be in the past, or the assessment date. Both are acceptable. A requesting system should not read a past date as evidence that the patient could or should have been vaccinated then, so engines need not assert what they have no evidence for. | Web guide comments on condition effects, December 2026; project direction, December 2026 |
+| WD-26 | Dose evaluation says whether a dose counts toward the current recommendation, given what the request contains. It does not judge whether a past dose was given correctly, which would need the conditions that applied when it was given. The request carries only conditions that apply now. | Web guide comments on scope, December 2026; earlier meetings; project direction, December 2026 |
 <!-- CONFIRM: Topic 7 (CDS Contextual Conditions) still uses "Schedule Authority" and links here for its definition. Once WD-20 is settled, update topic 7 to use "Guidance Source". -->
 
 ## Open questions {#open-questions}
 
-> **Changed in v0.5.0 (OQ-6, OQ-9, OQ-12, OQ-14, OQ-19, OQ-21, OQ-24, OQ-27, OQ-28, OQ-29, OQ-30), feedback wanted:** HLN's ICE working model: OQ-9, 12, 14, 21, 24 updated; new OQ-27 to OQ-29. Comments on Knowledge Bases: OQ-6 and OQ-19 updated; new OQ-30.
+> **Changed in v0.6.0 (OQ-14, OQ-16, OQ-17, OQ-24, OQ-27, OQ-28, OQ-29, OQ-31, OQ-32, OQ-33), feedback wanted:** OQ-14 and OQ-28 split, adding OQ-32 and OQ-33; OQ-16, OQ-24, OQ-29 reworded to the group's question; OQ-17 linked; OQ-27 notes ICE; new OQ-31. From web guide comments.
 
 | ID | Question | Context | Status |
 |---|-----------|-----------|-----|
-| OQ-1 | Should "Schedule Authority" be renamed? | "Schedule" may be too narrow, and "authority" may suggest governance or legal power that does not exist. Names offered included Schedule Producer, Schedule Source, Recommending Body, Recommendation Source, and Guidance Source. The name is in use in topics 1 and 7. | Resolved by WD-20 |
-| OQ-2 | How do this topic's roles, the Schedule Authority and the Knowledge Base, together with topic 7's terminology steward, map to the four roles of earlier sources (Code System, Publishing, Namespace, and CDS Authority)? | Wording clarified in community comments, November 2026. | Resolved by WD-11 |
 | OQ-3 | Should the operation keep the name `$immds-forecast` or use `$immds-halo-forecast`? | With no compatibility requirement (WD-9), the choice is about what the name signals. | Open |
-| OQ-4 | Does the guide depend on the ImmDS 1.0.0 R4 guide? | | Resolved by WD-9 |
 | OQ-5 | How are Knowledge Bases and their versions identified, requested, and named in the response? | Identifiers are local to each engine (WD-21), and parameters are placeholders. To settle: a consistent convention for names and version identifiers; provenance; how an older version is requested; a status for each version; and whether a response warns when the version used is not the latest. Supporting older versions is allowed, not required (WD-22). Discussed at the meeting of 12 November 2026. | Open |
 | OQ-6 | Where is the Guidance Source recorded: on the Knowledge Base, on each recommendation, or both? As an organization or as a code? | FHIR records it in the `authority` element; FHIR-56989, FHIR-56990, FHIR-57247. The element's name could also change. Concern about confusing readers with the same information in several places. Raised 29 October 2026. Codes for Guidance Sources are proposed by CDS Schedule Source (topic 25). | Open |
 | OQ-7 | What is the minimum support report, and how does a requesting system tell complete, partial, and blocked results apart? | `OperationOutcome` alone, or with a response-level status. Draft list of message types. | Open |
 | OQ-8 | How is capability discovery delivered? | A dedicated operation, or published artifacts with an index. | Open |
 | OQ-9 | How is recommendation category represented in FHIR, and who governs its values? | A LOINC concept has been proposed for HL7 v2. The ICE working model (December 2026) uses Routine, Shared Clinical Decision-Making, Risk-Based, and If Protection Desired. | Open |
-| OQ-10 | How does the FHIR binding handle condition dates? | | Resolved by WD-12 |
-| OQ-11 | Which FHIR version? | | Resolved by WD-9 |
 | OQ-12 | Which examples are needed before broad implementation review? | See the example list in the FHIR chapter, which now includes one example per clinical determination from the ICE working model. | Open |
 | OQ-13 | How does a recommendation for a particular target disease point to the rule behind it? | A URL, or a reference to a `PlanDefinition`, `Library`, or `DeviceDefinition`. Raised 17 September and 1 October 2026. | Open |
-| OQ-14 | What are the standard forecast status values, and where are they published? | "Conditional" and "Not available" are in use but not in the LOINC list. "Not available" may belong in capability discovery instead. Values could be hosted at hl7.org. The ICE working model replaces Conditional with a separate risk-based recommendation. | Open |
+| OQ-14 | What are the standard forecast status values, and where are they published? | "Conditional" is in use but not in the LOINC list. Values could be hosted at hl7.org. The ICE working model replaces Conditional with a separate risk-based recommendation when conditions are reported; without patient-specific conditions, Conditional remains relevant. "Not available" is now OQ-32. | Open |
 | OQ-15 | How is a season associated with an evaluation or recommendation, and how are seasons identified so the association is unambiguous? | Raised 17 September 2026; FHIR-59487, FHIR-59488. A group may be convened on seasons. | Open |
-| OQ-16 | Should implementers stay conformant with the current R6 incubator, or build to where the change requests are heading? Can the change requests be fast-tracked? | Raised 1 October 2026. | Open |
-| OQ-17 | Should there be a standard format for exchanging test cases between testing tools, and how are relative dates represented? | Notes on the HL7 Public Health Immunization Decision Support page. | Open |
+| OQ-16 | Can the change requests be fast-tracked? | Raised 1 October 2026. Whether to stay conformant with the current R6 incubator or build to where the change requests are heading is each implementer's decision, not this group's. | Open |
+| OQ-17 | Should there be a standard format for exchanging test cases between testing tools, and how are relative dates represented? | Notes on the [HL7 Public Health Immunization Decision Support](https://confluence.hl7.org/spaces/PHWG/pages/230556918/Immunization+Decision+Support) page. | Open |
 | OQ-18 | How should this work align with the European Vaccination CDS guide (EUVABECO)? | Similar functions, including a questionnaire for patient context. | Open |
 | OQ-19 | How should vaccine codes be reported as recognized, not evaluated, or unknown, in discovery and in each response? | Proposed in the 2025 difference summary and the capability concept. Related to Knowledge Base requirements and to describing what each Knowledge Base supports (WD-24, OQ-30). | Open |
 | OQ-20 | When the dates differ by vaccine product or series pathway, does the engine return separate recommendations or one recommendation with several date sets? How are product, pathway, and dates linked? | COVID-19 and MenB examples. Relates to WD-13 (vaccine code only for a specific vaccine) and to series (FHIR-59486). Raised in community comments, November 2026. | Open |
 | OQ-21 | When several recommendations for one target disease differ by recommendation category, how does the requesting system tell them apart? Must the category be present in that case? | MMR example for a 6-month-old: a conditional risk-based recommendation and a future routine one. The ICE working model adds RSV for an adult aged 50 to 74 with chronic heart disease, and lists several recommendations per target disease as an output need. Relates to OQ-9. Raised in community comments, November 2026. | Open |
-| OQ-22 | When a Knowledge Base is configured or modified locally, should the response identify the changes? If so, how should they be communicated? | A Knowledge Base may include jurisdictional or local adaptations. Relates to WD-5. Raised in community comments, November 2026. | Resolved by WD-21 |
 | OQ-23 | Should a response identify the CDS engine, such as its product, version, and release, in addition to the Knowledge Base? If so, how? | Discussed by the group as useful, and distinct from the Knowledge Base and the Guidance Source. See Engine identity in the Knowledge Bases chapter. Raised in community comments, November 2026. | Open |
-| OQ-24 | When a submitted Contextual Condition is used or influences a forecast, should it be returned with the recommendation for that target disease, in addition to the support report? | The support report covers the whole response. The ICE working model (December 2026) proposes returning them with each recommendation. Relates to WD-13 and OQ-13. Raised in community comments, November 2026. | Open |
+| OQ-24 | How are the submitted Contextual Conditions that were used, or that influenced a forecast, conveyed as part of the recommendation for that target disease? | The support report covers the whole response, and a condition may change the result for one target disease and not another. The ICE working model (December 2026) proposes returning them with each recommendation. Relates to WD-13 and OQ-13. Raised in community comments, November 2026. | Open |
 | OQ-25 | What is the expected format of the support report? | OQ-7 asks what the report must contain. The September FHIR draft uses separate output parameters and `OperationOutcome`. Raised in community comments, November 2026. | Open |
 | OQ-26 | Should Knowledge Bases be signed or attested, so a version can be verified and past decisions documented? | Raised at the meeting of 12 November 2026 as a supply chain concern. This interface does not define how a Knowledge Base is built (WD-21). Needs more discussion. | Open |
-| OQ-27 | Should a recommendation carry the clinical determination a Contextual Condition led to? If so, from what code set? | The ICE working model (December 2026) proposes five: immunity, antigen contraindication, non-indication, vaccine product contraindication, and risk-based indication. See How Contextual Conditions affect a result. Relates to forecast reason (WD-14). | Open |
-| OQ-28 | How are contraindicated antigens and contraindicated vaccine products carried in a recommendation? | The ICE working model lists antigens as target disease codes and products as CVX codes. FHIR has an element for contraindicated vaccine codes but none for antigens. | Open |
-| OQ-29 | Should a recommendation carry supplemental guidance text, separate from its description? Who writes it: the Guidance Source, the Knowledge Base, or the engine? | Proposed by the ICE working model, to help interpret results and support clinical decisions. Relates to the clinician-facing parts of a response (Responsibilities). | Open |
+| OQ-27 | Should a recommendation carry the clinical determination a Contextual Condition led to? If so, from what code set? | The ICE working model (December 2026) proposes five: immunity, antigen contraindication, non-indication, vaccine product contraindication, and risk-based indication. See How Contextual Conditions affect a result. Relates to forecast reason (WD-14). ICE will likely convey the determination through a forecast reason. | Open |
+| OQ-28 | How are contraindicated antigens carried in a recommendation? | The ICE working model lists antigens as target disease codes. FHIR has no element for contraindicated antigens. Contraindicated vaccine products are OQ-33. | Open |
+| OQ-29 | If a recommendation carries supplemental guidance text, separate from its description, how is it represented? | Proposed by the ICE working model, to help interpret results and support clinical decisions. Whether to include it, and who writes it, is the implementer's decision. Relates to the clinician-facing parts of a response (Responsibilities). | Open |
 | OQ-30 | How does an engine describe a Knowledge Base and what it supports, and how does a requesting system check that it can send what the Knowledge Base needs? | Working position in WD-24. Relates to Knowledge Base requirements (WD-23), recognized vaccine codes (OQ-19), and capability discovery (OQ-8). From web guide comments, December 2026. | Open |
+| OQ-31 | How should Contextual Conditions be reported as supported, partly supported, or not supported, in discovery and in each response? | The counterpart of OQ-19 for conditions. Support can be partial: for some target diseases but not others, or for some uses, such as a contraindication, but not others, such as an indication for risk-based vaccination. From web guide comments, December 2026. | Open |
+| OQ-32 | How does an engine convey that it does not forecast a particular target disease ("not available" or "not supported")? | Split from OQ-14. "Not available" is in use as a status but not in the LOINC list, and may belong in capability discovery instead. From web guide comments, December 2026. | Open |
+| OQ-33 | How are contraindicated vaccine products carried in a recommendation? | Split from OQ-28. The ICE working model lists products as CVX codes. FHIR already has an element for contraindicated vaccine codes, which may be enough. From web guide comments, December 2026. | Open |
+<!-- CONFIRM: OQ-17 links the HL7 Confluence page as a whole. Link the specific notes for the test case discussion if they have a more precise address. -->
+
+## Resolved questions {#resolved-questions}
+
+> **Changed in v0.6.0, feedback wanted:** Resolved questions moved here from Open questions, keeping their IDs. From web guide comments.
+
+Questions resolved by a working decision. They keep their IDs, so earlier
+links and comments still find them.
+
+| ID | Question | Context | Resolution |
+|---|-----------|-----------|-----|
+| OQ-1 | Should "Schedule Authority" be renamed? | "Schedule" may be too narrow, and "authority" may suggest governance or legal power that does not exist. Names offered included Schedule Producer, Schedule Source, Recommending Body, Recommendation Source, and Guidance Source. The name is in use in topics 1 and 7. | Resolved by WD-20 |
+| OQ-2 | How do this topic's roles, the Schedule Authority and the Knowledge Base, together with topic 7's terminology steward, map to the four roles of earlier sources (Code System, Publishing, Namespace, and CDS Authority)? | Wording clarified in community comments, November 2026. | Resolved by WD-11 |
+| OQ-4 | Does the guide depend on the ImmDS 1.0.0 R4 guide? | | Resolved by WD-9 |
+| OQ-10 | How does the FHIR binding handle condition dates? | | Resolved by WD-12 |
+| OQ-11 | Which FHIR version? | | Resolved by WD-9 |
+| OQ-22 | When a Knowledge Base is configured or modified locally, should the response identify the changes? If so, how should they be communicated? | A Knowledge Base may include jurisdictional or local adaptations. Relates to WD-5. Raised in community comments, November 2026. | Resolved by WD-21. See [Guidance and its implementation are not traced](content/02-knowledge-bases-and-capabilities.md#knowledge-base-not-traced). |
 
 <!-- CONFIRM: The 12 November 2026 meeting (thread on OQ-5) raised that a deprecated Contextual Condition may need a way to name its replacement. That belongs to topic 7 (CDS Contextual Conditions); add it there so it is not lost. -->

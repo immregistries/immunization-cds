@@ -5,8 +5,6 @@ request immunization decision support and the engines that provide it.
 
 ## In scope {#in-scope}
 
-<!-- changed v0.5.0 feedback: Added the fifth item, how a result reports the conditions that affected it. From HLN Consulting's ICE working model. -->
-
 - The stateless request and response between a requesting system and a CDS
   engine: assessment date, patient, immunization history, and Contextual
   Conditions in; dose evaluations and recommendations out.
@@ -27,6 +25,8 @@ request immunization decision support and the engines that provide it.
 
 ## Out of scope {#out-of-scope}
 
+<!-- changed v0.6.0 feedback: Added an item: judging whether past doses were given correctly. From comments on dose evaluation. -->
+
 <!-- CONFIRM: Items marked "(not covered by any current topic)" were added
 to meet the new Scope rule; confirm that no InteropHub topic covers each. -->
 
@@ -46,5 +46,10 @@ to meet the new Scope rule; confirm that no InteropHub topic covers each. -->
   Hooks (see [Related work](00-background.md#related-work)).
 - Persisting patient data in the engine between requests (not covered by any
   current topic).
+- Judging whether past doses were given correctly. Dose evaluation says
+  whether a dose counts toward the current recommendation; judging past
+  practice would need to know which conditions applied when each dose was
+  given (not covered by any current topic; see
+  [WD-26](90-working-decisions.md#wd-26)).
 - Who may send or receive this information, and how it is used, disclosed, or
   protected (not covered by any current topic).

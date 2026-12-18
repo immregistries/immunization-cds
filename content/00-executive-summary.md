@@ -1,7 +1,7 @@
 # Executive Summary
 
 ::: {.status-notice}
-**Version 0.5.0: working preview for community reaction.**
+**Version 0.6.0: working preview for community reaction.**
 
 This is a working draft, not a standard, approved specification, ballot
 artifact, or clinical guidance. It gathers in one place what the Immunization
@@ -35,11 +35,12 @@ the subject of [topic 7](https://informatics.immregistries.org/hub/es/topic/7):
 neutral, coded facts about a patient's circumstances that the requesting system
 supplies and the engine may use.
 
-<!-- changed v0.5.0 feedback: New paragraph. From HLN Consulting's ICE working model: reporting how Contextual Conditions affected a result. From comments on Knowledge Bases: both sides' responsibilities. -->
-
 Each response names the Knowledge Base the engine applied and reports which
-submitted conditions it used. Version 0.5.0 adds a proposal from the team
-behind the ICE engine for reporting how conditions changed a result, such as a
-contraindication or a risk-based indication. It also adds the working position
-that a Knowledge Base sets what both sides must support: the engine must be
-able to run it, and the requesting system must send what it understands.
+submitted conditions it used. A proposal from the team behind the ICE engine
+covers reporting how conditions changed a result, such as a contraindication
+or a risk-based indication. A Knowledge Base sets what both sides must
+support: the engine must be able to run it, and the requesting system must
+send what it understands. Version 0.6.0 adds that dose evaluation says whether
+a dose counts toward the current recommendation, not whether it was given
+correctly, and that a past forecast date is not evidence of when a patient
+could have been vaccinated.

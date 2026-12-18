@@ -72,8 +72,6 @@ the change requests are heading. At least one implementer prefers to build as
 close to the expected final form as possible, so as not to split its interface
 twice ([OQ-16](90-working-decisions.md#oq-16)).
 
-<!-- changed v0.5.0 feedback: New section. Questions from HLN Consulting's ICE working model on representing its proposed output in FHIR, with candidate elements to discuss. -->
-
 ## Representing condition effects {#condition-effects-fhir}
 
 The ICE working model (see
@@ -159,8 +157,6 @@ structure ([OQ-17](90-working-decisions.md#oq-17)).
 ## Discussion examples {#examples}
 
 These scenarios test the design. They are not clinical guidance.
-
-<!-- changed v0.5.0 feedback: Added five examples from HLN Consulting's ICE working model, one per clinical determination, replacing the general contraindication example. -->
 
 | Scenario | What the response must show |
 |---|---|

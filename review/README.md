@@ -36,6 +36,9 @@ Current review records:
 - [2026-12-14-v0.5-review.md](2026-12-14-v0.5-review.md): the inputs to
   version 0.5.0, HLN Consulting's ICE working model and the open web guide
   threads on v0.4.0, and where each went.
+- [2026-12-18-v0.6-review.md](2026-12-18-v0.6-review.md): the open web
+  guide threads on version 0.5.0, the change each produced, and the
+  disposition to post.
 
 When a review input is resolved, note the outcome: accepted into `content/`,
 recorded as a working decision, kept as an open question, or declined with a

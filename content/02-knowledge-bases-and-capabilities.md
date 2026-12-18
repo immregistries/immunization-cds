@@ -65,8 +65,6 @@ together with how these three replace the four roles of earlier sources
 
 <!-- anchor: authority-placement -->
 
-<!-- changed v0.5.0 feedback: Added a pointer to CDS Schedule Source, which proposes codes for identifying Guidance Sources. From comments on Terms. -->
-
 Where the Guidance Source is recorded is under discussion
 ([OQ-6](90-working-decisions.md#oq-6)). If it is recorded as a code, the
 codes would come from
@@ -98,8 +96,6 @@ structured, or how an engine turns a Guidance Source's guidance into results
 ([WD-21](90-working-decisions.md#wd-21)). It says only that Knowledge Bases
 exist, that each is named and versioned, and that a request can select one.
 
-<!-- changed v0.5.0 feedback: New first item: selecting a Knowledge Base also selects the codes it understands for vaccines and Contextual Conditions. From comments on Knowledge Bases. -->
-
 - **Its own codes.** A Knowledge Base understands vaccines and Contextual
   Conditions through particular code systems, such as CVX for vaccines and a
   Guidance Source's code system for conditions, and uses particular
@@ -118,6 +114,24 @@ exist, that each is named and versioned, and that a request can select one.
   for example in system documentation. An engine may also publish more
   detailed information about its Knowledge Bases, including through this
   interface; nothing here prevents it.
+
+<!-- changed v0.6.0 feedback: New section explaining how OQ-22 was resolved: a Knowledge Base is the final configured version, and intermediate stages are not represented. From comments on OQ-22. -->
+
+### Guidance and its implementation are not traced {#knowledge-base-not-traced}
+
+A Knowledge Base is the final version that runs in the engine, with any
+local configuration already included. The interface does not represent the
+stages it passed through, such as a published starting point and the local
+changes made to it. A response therefore cannot say that a Knowledge Base was
+modified locally: there is no intermediate version to compare it with
+([OQ-22](90-working-decisions.md#oq-22), resolved by
+[WD-21](90-working-decisions.md#wd-21)).
+
+Tracing how a Guidance Source's recommendations become the rules an engine
+actually runs is important, but this interface does not standardize it. It
+depends on how guidance is published and how Knowledge Bases are put
+together, and this interface standardizes neither. An engine documents its
+Knowledge Bases by other means, and may publish more.
 
 ### Selecting a Knowledge Base {#knowledge-base-selection}
 
@@ -146,8 +160,6 @@ version used is not the latest, are open
 signed or attested is also open
 ([OQ-26](90-working-decisions.md#oq-26)).
 
-<!-- changed v0.5.0 feedback: Added that a Knowledge Base's description and requirements place responsibilities on both the engine and the requesting system. From comments on Knowledge Bases. -->
-
 ### Knowledge Base requirements {#knowledge-base-requirements}
 
 Community comments proposed that a Knowledge Base declare named requirements
@@ -155,12 +167,22 @@ an engine must meet to run it, for example `AGE_BASED_1_0_0`,
 `RISK_BASED_1_0_0`, or `INTERNATIONAL_CODES_1_0_1`. An engine checks them to
 decide whether it can support that Knowledge Base.
 
-This interface would provide the mechanism: a place for a Knowledge Base to
-state its requirements, and for an engine to say, through
-[capability discovery](#capability-discovery), which ones it meets
-([WD-23](90-working-decisions.md#wd-23)). It would not define the
-requirements themselves. They would be defined and published separately, for
-example by a Guidance Source or a national effort.
+<!-- changed v0.6.0 feedback: Reworded to explain the mechanism: discovery lists Knowledge Bases and lets a system retrieve details about each, some standardized and some specific to the engine. From comments on Knowledge Base requirements. -->
+
+This interface would provide the mechanism, not the requirements. Through
+[capability discovery](#capability-discovery), a requesting system could
+list the Knowledge Bases an engine offers and then retrieve details about
+each one, including the requirements it states and which of them the engine
+meets ([WD-23](90-working-decisions.md#wd-23)). The requirements themselves
+would be defined and published separately, for example by a Guidance Source
+or a national effort.
+
+Some of those details would be standardized, such as how Knowledge Bases are
+listed and identified. Others would depend on the engine and on what its
+authors choose to expose. For example, an engine whose Knowledge Base is
+built from CDSi could offer the CDSi XML files it runs on. The mechanism has
+not been designed yet ([OQ-8](90-working-decisions.md#oq-8),
+[OQ-30](90-working-decisions.md#oq-30)).
 
 <!-- anchor: both-sides -->
 
@@ -222,7 +244,7 @@ before any patient data is sent. Keeping them apart stops the forecast response
 from becoming overloaded
 ([WD-6](90-working-decisions.md#wd-6)).
 
-<!-- changed v0.5.0 feedback: Code sets are now described for each Knowledge Base, so a requesting system knows what to send. From comments on Knowledge Bases. -->
+<!-- changed v0.6.0 feedback: Historical vaccine codes are no longer called "not a valid vaccine"; Contextual Conditions can be described as supported for some target diseases or uses. From comments on capability discovery. -->
 
 Discovery may describe:
 
@@ -238,13 +260,15 @@ Discovery may describe:
   ([WD-24](90-working-decisions.md#wd-24));
 - the target diseases each Knowledge Base forecasts, and the vaccines that
   count toward each;
-- vaccine codes recognized, with a status for each: recognized but not a valid
-  vaccine (such as a historical code), recognized but not evaluated, or
-  evaluated and used in recommendations;
+- vaccine codes recognized, with a status for each: recognized as a
+  historical code, recognized but not evaluated, or evaluated and used in
+  recommendations;
 - concepts the engine does not handle at all, such as an engine that does not
   forecast rabies vaccine;
 - Contextual Conditions recognized, with a status for each: ignored, used only
-  to suggest missing context, or affecting results; and
+  to suggest missing context, or affecting results, and for a condition that
+  affects results, which target diseases and uses (such as contraindication
+  or indication) it affects ([OQ-31](90-working-decisions.md#oq-31)); and
 - any `Questionnaire` resources the engine publishes for collecting
   conditions.
 
